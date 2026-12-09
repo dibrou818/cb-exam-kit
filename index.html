@@ -160,6 +160,12 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--fg);padding:8px 
 .revealrow{margin-top:12px}
 .top10{padding-left:1.15rem}
 .top10 li{margin:.45rem 0}
+.prof-card{padding:26px 0;border-bottom:1px solid var(--line)}
+.prof-card h3{margin:.2rem 0 .5rem;font-size:1.2rem}
+.prof-card .ref{font-size:.88rem;color:var(--text);margin:0 0 10px}
+.drop{background:var(--surface);border-radius:14px;padding:14px 16px;margin:14px 0;color:var(--fg);font-weight:500}
+.drop .lbl{display:block;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.foot a{color:var(--fg)}
 @media (max-width:560px){
   .steps li{grid-template-columns:1fr;gap:6px}
   .guide,.chk-wrap{padding:20px 18px}
@@ -196,6 +202,7 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--fg);padding:8px 
   <button role="tab" aria-selected="false" data-tab="pairs" id="t-pairs">Pairs</button>
   <button role="tab" aria-selected="false" data-tab="drill" id="t-drill">Drill</button>
   <button role="tab" aria-selected="false" data-tab="last" id="t-last">Last look</button>
+  <button role="tab" aria-selected="false" data-tab="prof" id="t-prof">Prof</button>
   <button role="tab" aria-selected="false" data-tab="cards" id="t-cards">Cards</button>
   <button role="tab" aria-selected="false" data-tab="quiz" id="t-quiz">Quiz</button>
 </div><button class="icon-btn" id="fs-btn" type="button" aria-label="Full screen" title="Full screen (Esc to exit)" style="margin-left:auto"></button></div></nav>
@@ -730,6 +737,45 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--fg);padding:8px 
   <p class="foot">* Author not named on the slides; standard attribution from the literature. Safe to cite, but the theory name matters more than the author.</p></details>
 </div>
 
+<!-- ================= PROFESSOR ================= -->
+<div id="p-prof" hidden>
+  <span class="eyebrow">Show you know his work</span>
+  <h2>Your professor's research</h2>
+  <p><b>Nico Heuvinck</b> is Associate Professor of Marketing and Academic Director of the MSc in Digital Marketing &amp; CRM at IÉSEG, with a PhD from Ghent University (2013). His CV lists attitude theory, consumer behaviour, judgment and decision-making, nostalgia and store atmospherics as research interests.</p>
+  <div class="key"><b>How to use this page</b>Pick the one point that fits the case and write its sentence once, inside the paragraph of the theory it supports. One precise, correct citation per case looks informed; forcing all three looks like flattery.</div>
+  <article class="prof-card">
+    <span class="eyebrow">Point 1</span>
+    <h3>The 'light = healthy' intuition</h3>
+    <p class="ref">Li, Y., Heuvinck, N. &amp; Pandelaere, M. (2022). <i>The Light = Healthy Intuition</i>. Journal of Consumer Psychology, 32(2), 326–335.</p>
+    <p>"Light" has two meanings: low in calories and low in weight. Consumers mix them up without noticing: a product that <b>weighs less</b> is judged <b>healthier</b>, even when a heavier alternative has fewer calories. The paper was listed among the journal's top-cited articles of 2022–2023.</p>
+    <p class="ex">The "light" experiment in Session 3 (315 g vs 400 g pack: more eaten from the light one, faster reactions for the healthy–light pairing) matches this research.</p>
+    <div class="drop"><span class="lbl">Drop it in like this</span>As Li, Heuvinck and Pandelaere (2022) showed with the "light = healthy" intuition, the word "light" is linked in memory to both low weight and low calories, so a lighter pack is judged healthier and people eat more of it.</div>
+    <dl><dt>When</dt><dd>Any case on food, packaging, health claims, labels, or a wrong inference from a sensory cue.</dd><dt>Links to</dt><dd><div class="chipsrow"><button type="button" class="chipbtn" data-th="16">Memory structure (associative network)</button><button type="button" class="chipbtn" data-th="7">Constructed perception</button><button type="button" class="chipbtn" data-th="44">Representativeness heuristic</button></div></dd></dl>
+  </article><article class="prof-card">
+    <span class="eyebrow">Point 2</span>
+    <h3>Path partitioning speeds people up</h3>
+    <p class="ref">Van den Bergh, B., Heuvinck, N., Schellekens, G. &amp; Vermeir, I. (2016). <i>Altering Speed of Locomotion</i>. Journal of Consumer Research, 43(3), 407–428.</p>
+    <p>The goal-gradient effect works on the body too: when the path to a goal is split into <b>fewer, larger segments</b> (fewer markers on the floor), people feel closer to the goal and <b>walk faster</b>. Shown in stores and on campus. Published in the top journal of the field.</p>
+    <p class="ex">It's the floor-marker study shown in Sessions 2 and 4 (supermarket aisles, electronics and DIY stores, university).</p>
+    <div class="drop"><span class="lbl">Drop it in like this</span>Van den Bergh, Heuvinck et al. (2016, JCR) showed that the goal gradient even changes walking speed: fewer markers between a shopper and the goal make people feel closer and move faster.</div>
+    <dl><dt>When</dt><dd>Any case with progress, loyalty cards, app onboarding, store layout, queues or completion rates.</dd><dt>Links to</dt><dd><div class="chipsrow"><button type="button" class="chipbtn" data-th="22">Goal gradient</button><button type="button" class="chipbtn" data-th="20">Endowed progress</button><button type="button" class="chipbtn" data-th="9">Subliminal vs supraliminal</button></div></dd></dl>
+  </article><article class="prof-card">
+    <span class="eyebrow">Point 3</span>
+    <h3>Authenticity cues make brands look ethical</h3>
+    <p class="ref">De Kerviler, G., Heuvinck, N. &amp; Gentina, E. (2022). <i>"Make an Effort and Show me the Love": Effects of Indexical and Iconic Authenticity Cues on Perceived Brand Ethicality</i>. Journal of Business Ethics, 179(2), 89–110. Practitioner version in Harvard Business Review (2021): <i>How to Position a Luxury Brand as Sustainable</i>.</p>
+    <p>A brand is seen as <b>more ethical</b> when it shows it is <b>authentic</b>: real effort, real craftsmen and their passion for the work, not only CSR or green claims. Authenticity is an overlooked driver of perceived ethics, especially for luxury brands.</p>
+    <p class="ex">Fits the branding part of Session 1 and brand personality in Session 7.</p>
+    <div class="drop"><span class="lbl">Drop it in like this</span>In line with De Kerviler, Heuvinck and Gentina (2022, Journal of Business Ethics), showing the brand's authentic effort and passion (its craftsmen, its making-of) would raise perceived ethicality more than adding generic CSR claims.</div>
+    <dl><dt>When</dt><dd>Any case on brand image, luxury, sustainability or CSR claims, greenwashing, trust.</dd><dt>Links to</dt><dd><div class="chipsrow"><button type="button" class="chipbtn" data-th="3">Brand equity & branding</button><button type="button" class="chipbtn" data-th="49">Brand personality & self-congruity</button></div></dd></dl>
+  </article>
+  <h3>Backup: two more, if a case fits perfectly</h3>
+  <ul>
+    <li><b>Ambivalent attitudes</b> (his PhD topic): consumers can love and hate the same product at once. Cornelis, Heuvinck &amp; Majmundar (2020, <i>International Journal of Advertising</i>) show that <b>two-sided ads that refute the negative argument</b> counter the negative effects of ambivalence. Fits ELM, attitudes, attitude–behaviour gap.</li>
+    <li><b>"Fast meal = fast food" intuition</b> (Heuvinck &amp; Li, conference papers 2021–2024, not yet published): under time pressure to eat, people lean toward fast food. Fits heuristics and the hot–cold empathy gap. Say "current research", not "a published study".</li>
+  </ul>
+  <p class="foot">Sources: his <a href="https://www.ieseg.fr/en/faculty-and-research/professor/?id=1985" target="_blank" rel="noopener">IÉSEG profile and CV</a> (publication list), <a href="https://insights.ieseg.fr/en/resource-center/management-society/healthy-food-choices-and-the-light-conundrum/" target="_blank" rel="noopener">IÉSEG Insights on the light study</a>, and his <a href="https://theconversation.com/profiles/nico-heuvinck-1220573" target="_blank" rel="noopener">articles in The Conversation</a>. The link between the Session 3 slide and the 2022 paper is my reading of the slides, not stated on them.</p>
+</div>
+
 <!-- ================= FLASHCARDS ================= -->
 <div id="p-cards" hidden>
   <div class="controls">
@@ -925,7 +971,7 @@ const QUIZ=[
 
 /* tabs */
 const tabs=document.querySelectorAll('nav.tabs .seg button');
-function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['notes','theories','cases','pairs','drill','last','cards','quiz'].forEach(p=>document.getElementById('p-'+p).hidden=p!==t);window.scrollTo(0,0)}
+function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['notes','theories','cases','pairs','drill','last','prof','cards','quiz'].forEach(p=>document.getElementById('p-'+p).hidden=p!==t);window.scrollTo(0,0)}
 tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);b.scrollIntoView({inline:'nearest',block:'nearest'})}));
 
 function fillFilter(sel){sel.innerHTML='<option value="0">All sessions</option>'+Object.entries(S).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join('')}
@@ -1025,6 +1071,7 @@ function chkRender(id,compact){
   });
   box.append(ol);
 }
+document.querySelectorAll('[data-th]').forEach(b=>b.addEventListener('click',()=>goTheory(+b.dataset.th)));
 chkRender('chk-notes');chkRender('chk-cases');chkRender('chk-last',true);
 document.querySelectorAll('[data-diag]').forEach(d=>d.replaceWith(diagFig(d.dataset.diag)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.go);document.getElementById('t-'+b.dataset.go).scrollIntoView({inline:'nearest',block:'nearest'})}));
