@@ -103,11 +103,37 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:.95rem;border:1px so
 .ans-item h4{margin:0 0 6px;font-size:1rem;color:var(--fg)}
 .ans-item p{margin:.35rem 0;font-size:.93rem}
 .ans-item .lbl{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
+.seg::-webkit-scrollbar{display:none}
+.seg{scrollbar-width:none}
+.pair{padding:26px 0;border-bottom:1px solid var(--line)}
+.pair h3{margin:0 0 10px;font-size:1.1rem}
+.test{background:var(--surface);border-radius:14px;padding:14px 16px;color:var(--fg);font-weight:500;margin:0 0 14px}
+.test .lbl{display:block;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.cols > div{min-width:0}
+.cols b{display:block;margin-bottom:3px}
+.cols p{margin:.2rem 0;font-size:.93rem}
+.cols .eg{color:var(--muted);font-size:.88rem}
+.timer{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 18px}
+.timer > div{height:100%;width:100%;background:var(--fg);border-radius:99px}
+.clue{font-size:1.3rem;font-weight:600;letter-spacing:-.015em;line-height:1.35;color:var(--fg);margin:0 0 20px;text-wrap:balance}
+.fb{margin-top:14px;font-size:.93rem}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:1.4rem;letter-spacing:-.02em}
+.stats span{font-size:.75rem;color:var(--muted);font-weight:600}
+.missed{margin-top:18px}
+.missed li{margin:.5rem 0}
+.tpl{background:var(--surface);border-radius:20px;padding:22px 24px;margin:16px 0}
+.tpl ol{margin:.4rem 0 0}
+.example{border-left:2px solid var(--fg);padding:4px 0 4px 16px;margin:14px 0;color:var(--fg);font-size:.95rem}
+.foot{color:var(--muted);font-size:.82rem}
 @media (max-width:560px){
   nav.tabs .wrap{padding-block:10px}
   nav.tabs .wrap{gap:8px!important}
   .seg{flex:1 1 auto}
-  nav.tabs button{padding:7px 7px;font-size:.8rem;flex:1 1 auto}
+  nav.tabs button{padding:7px 10px;font-size:.82rem}
+  .clue{font-size:1.15rem}
   .icon-btn{width:34px;height:34px}
   header.top{padding-block:32px 4px}
   .flash,.qcard{padding:22px 18px;border-radius:20px}
@@ -128,6 +154,9 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:.95rem;border:1px so
   <button role="tab" aria-selected="true" data-tab="notes" id="t-notes">Notes</button>
   <button role="tab" aria-selected="false" data-tab="theories" id="t-theories">Theories</button>
   <button role="tab" aria-selected="false" data-tab="cases" id="t-cases">Cases</button>
+  <button role="tab" aria-selected="false" data-tab="pairs" id="t-pairs">Pairs</button>
+  <button role="tab" aria-selected="false" data-tab="drill" id="t-drill">Drill</button>
+  <button role="tab" aria-selected="false" data-tab="last" id="t-last">Last look</button>
   <button role="tab" aria-selected="false" data-tab="cards" id="t-cards">Cards</button>
   <button role="tab" aria-selected="false" data-tab="quiz" id="t-quiz">Quiz</button>
 </div><button class="icon-btn" id="fs-btn" type="button" aria-label="Full screen" title="Full screen (Esc to exit)" style="margin-left:auto"></button></div></nav>
@@ -575,6 +604,62 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:.95rem;border:1px so
   </div>
 </div>
 
+<!-- ================= PAIRS ================= -->
+<div id="p-pairs" hidden>
+  <span class="eyebrow">21 pairs that cost points</span>
+  <h2>Don't confuse them</h2>
+  <p>Examiners reward the precise name. Use the quick test to decide; if a case really shows both, name both and say why.</p>
+  <article class="pair"><h3>Cognitive dissonance vs self-perception</h3><p class="test"><span class="lbl">Quick test</span>Is there an unpleasant tension the person wants to get rid of? → dissonance. Calmly inferring &#x27;I must like it, since I do it&#x27;? → self-perception.</p><div class="cols"><div><b>Cognitive dissonance (Festinger)</b><p>Inconsistency between beliefs and behaviour creates negative arousal that people are motivated to reduce.</p><p class="eg">e.g. After an expensive purchase, the buyer avoids bad reviews and insists it was worth it.</p></div><div><b>Self-perception (Bem)</b><p>People infer their attitudes from their own behaviour, especially when internal cues are weak. No tension needed.</p><p class="eg">e.g. &#x27;I&#x27;ve ordered here 10 times, so I guess I like this place.&#x27;</p></div></div></article><article class="pair"><h3>Decoy vs compromise effect</h3><p class="test"><span class="lbl">Quick test</span>Is the added option worse than the target at about the same price? → decoy. Is it a pricier extreme that makes the target the middle? → compromise.</p><div class="cols"><div><b>Decoy / attraction effect</b><p>An option dominated by the target (worse, same price) makes the target look better.</p><p class="eg">e.g. Print-only $125 next to print+web $125.</p></div><div><b>Compromise effect</b><p>An expensive extreme option makes the middle option look reasonable.</p><p class="eg">e.g. Adding a €250 wine makes the €60 one sell more.</p></div></div></article><article class="pair"><h3>Negative reinforcement vs punishment</h3><p class="test"><span class="lbl">Quick test</span>Does the behaviour go UP? → reinforcement (negative = something bad is removed). Does it go DOWN? → punishment.</p><div class="cols"><div><b>Negative reinforcement</b><p>Behaviour → an unpleasant state is removed → behaviour increases.</p><p class="eg">e.g. A painkiller ends a headache, so you buy it again.</p></div><div><b>Punishment (positive or negative)</b><p>Behaviour → something unpleasant added (positive) or something pleasant removed (negative) → behaviour decreases.</p><p class="eg">e.g. A late fee (positive); losing your gold status (negative).</p></div></div></article><article class="pair"><h3>Classical vs operant conditioning</h3><p class="test"><span class="lbl">Quick test</span>Does the consumer act and then get a consequence? → operant. Is the consumer passively exposed to a pairing? → classical.</p><div class="cols"><div><b>Classical (Pavlov)</b><p>Association between two stimuli; the consumer controls nothing.</p><p class="eg">e.g. A product always shown with a liked song (Gorn&#x27;s pens).</p></div><div><b>Operant / instrumental (Skinner)</b><p>Learning from the consequences of one&#x27;s own behaviour.</p><p class="eg">e.g. Buying earns loyalty points, so you buy more.</p></div></div></article><article class="pair"><h3>Mere exposure vs classical conditioning</h3><p class="test"><span class="lbl">Quick test</span>Liking from repetition alone? → mere exposure. Liking because the brand is paired with something already liked? → classical conditioning.</p><div class="cols"><div><b>Mere exposure (Zajonc)</b><p>Repeated exposure to a neutral stimulus increases liking.</p><p class="eg">e.g. A logo seen on every commute becomes liked.</p></div><div><b>Classical conditioning</b><p>The brand borrows the response caused by another stimulus.</p><p class="eg">e.g. A drink always shown with summer parties and music.</p></div></div></article><article class="pair"><h3>Generalisation vs discrimination</h3><p class="test"><span class="lbl">Quick test</span>Do similar things get the same response? → generalisation. Do consumers learn to tell them apart? → discrimination.</p><div class="cols"><div><b>Stimulus generalisation</b><p>Similar stimuli trigger the same response.</p><p class="eg">e.g. Copycat private labels, brand extensions.</p></div><div><b>Stimulus discrimination</b><p>Learning to respond only to the original.</p><p class="eg">e.g. A brand stresses &#x27;accept no imitations&#x27;; risk of genericide.</p></div></div></article><article class="pair"><h3>Endowed progress vs goal gradient vs stuck in the middle</h3><p class="test"><span class="lbl">Quick test</span>A free head start at the beginning → endowed progress. Effort speeds up near the end → goal gradient. Motivation dips halfway, or &#x27;done&#x27; vs &#x27;to go&#x27; framing → stuck in the middle.</p><div class="cols"><div><b>Endowed progress (Nunes &amp; Drèze)</b><p>Artificial progress at the start increases completion.</p><p class="eg">e.g. 10-stamp card with 2 free stamps.</p></div><div><b>Goal gradient</b><p>Motivation rises as the goal gets closer.</p><p class="eg">e.g. Customers at 8/10 stamps come back faster.</p></div><div><b>Stuck in the middle</b><p>Far from both reference points, motivation drops; switch framing at the midpoint.</p><p class="eg">e.g. Drop-off at lesson 15 of 30.</p></div></div></article><article class="pair"><h3>Representativeness vs availability vs recognition</h3><p class="test"><span class="lbl">Quick test</span>Does it resemble a prototype? → representativeness. Does it come to mind easily (vivid, recent)? → availability. Known vs unknown? → recognition.</p><div class="cols"><div><b>Representativeness</b><p>Judged by similarity to a category prototype.</p><p class="eg">e.g. Look-alike private label judged as good; French-sounding wine.</p></div><div><b>Availability</b><p>Easily recalled = judged more frequent or likely.</p><p class="eg">e.g. Buying insurance after a vivid news story.</p></div><div><b>Recognition</b><p>The recognised option is inferred to be better.</p><p class="eg">e.g. Choosing the known chain over unknown local restaurants.</p></div></div></article><article class="pair"><h3>Reactance vs SDT crowding-out</h3><p class="test"><span class="lbl">Quick test</span>Freedom threatened by pressure or restriction? → reactance (no reward involved). A reward added to something people enjoyed doing? → crowding-out.</p><div class="cols"><div><b>Reactance (Brehm)</b><p>People resist threats to their freedom of choice.</p><p class="eg">e.g. Hard sell or a ban makes people want the opposite.</p></div><div><b>Crowding-out (SDT)</b><p>An external incentive lowers autonomy and intrinsic motivation.</p><p class="eg">e.g. Paying volunteers makes them volunteer less.</p></div></div></article><article class="pair"><h3>Impact bias vs projection bias</h3><p class="test"><span class="lbl">Quick test</span>Overestimating how strong or how long a future feeling will be? → impact bias. Assuming the future self will feel like the current self? → projection bias.</p><div class="cols"><div><b>Impact bias</b><p>Overestimating intensity and duration of future feelings (focalism, immune neglect).</p><p class="eg">e.g. &#x27;This car will make me happy for years.&#x27;</p></div><div><b>Projection bias</b><p>Projecting one&#x27;s current state onto the future.</p><p class="eg">e.g. Shopping hungry; signing a gym contract while motivated in January.</p></div></div></article><article class="pair"><h3>Hot–cold empathy gap vs projection bias</h3><p class="test"><span class="lbl">Quick test</span>Focus on underestimating the power of emotional or visceral states? → hot–cold gap. Focus on predicting future preferences from the current state? → projection bias. Often both: name both.</p><div class="cols"><div><b>Hot–cold empathy gap (Loewenstein)</b><p>In a cold state we underestimate how much hot states (arousal, hunger) will drive us, and vice versa.</p><p class="eg">e.g. Impulse buys when excited.</p></div><div><b>Projection bias</b><p>Current state is projected onto future needs.</p><p class="eg">e.g. Buying too much food when hungry.</p></div></div></article><article class="pair"><h3>Equity theory vs expectancy disconfirmation</h3><p class="test"><span class="lbl">Quick test</span>Comparison with another person or with the seller&#x27;s gain? → equity. Comparison with what you expected? → disconfirmation.</p><div class="cols"><div><b>Equity theory (Adams)</b><p>My input/outcome ratio vs a referent other&#x27;s.</p><p class="eg">e.g. Loyal customers angry that new clients get a better price.</p></div><div><b>Expectancy disconfirmation</b><p>Performance vs expectations.</p><p class="eg">e.g. A hyped restaurant that is good but disappoints.</p></div></div></article><article class="pair"><h3>JND vs supraliminal vs subliminal</h3><p class="test"><span class="lbl">Quick test</span>Is the question whether a change is noticed? → JND / Weber. A perceivable stimulus influencing without awareness? → supraliminal. Not perceivable at all? → subliminal.</p><div class="cols"><div><b>JND / Weber&#x27;s law</b><p>Smallest detectable difference, proportional to the starting level.</p><p class="eg">e.g. Shrinkflation from 150 g to 135 g.</p></div><div><b>Supraliminal</b><p>Above threshold, effect unnoticed; robust.</p><p class="eg">e.g. French music → more French wine sold.</p></div><div><b>Subliminal</b><p>Below threshold; little evidence.</p><p class="eg">e.g. Vicary&#x27;s &#x27;Eat popcorn&#x27; (faked).</p></div></div></article><article class="pair"><h3>Prevention focus vs loss aversion</h3><p class="test"><span class="lbl">Quick test</span>A lasting orientation of the target toward safety and duties? → prevention focus. A general rule that losses weigh more than gains? → loss aversion.</p><div class="cols"><div><b>Regulatory focus: prevention (Higgins)</b><p>Goals seen as duties; vigilance; matching the message gives regulatory fit.</p><p class="eg">e.g. Parents respond to &#x27;Protect what matters&#x27;.</p></div><div><b>Loss aversion (Prospect theory)</b><p>Losses loom larger than equal gains, for everyone.</p><p class="eg">e.g. &#x27;Don&#x27;t lose your points&#x27; beats &#x27;Earn points&#x27;.</p></div></div></article><article class="pair"><h3>Maslow vs McClelland vs SDT</h3><p class="test"><span class="lbl">Quick test</span>Ordered levels from survival to self-fulfilment? → Maslow. Achievement, affiliation, power, learned and without hierarchy? → McClelland. Autonomy, competence, relatedness sustaining intrinsic motivation? → SDT.</p><div class="cols"><div><b>Maslow (1943)</b><p>Hierarchy: physiological, safety, social, esteem, self-actualisation.</p><p class="eg">e.g. Alarm system sold on safety.</p></div><div><b>McClelland (1961)</b><p>Learned needs, coexist, chronic or temporary.</p><p class="eg">e.g. &#x27;Take control of the road&#x27; (power).</p></div><div><b>SDT (Deci &amp; Ryan)</b><p>Why motivation is intrinsic or extrinsic.</p><p class="eg">e.g. A fitness app that lets users set their own goals.</p></div></div></article><article class="pair"><h3>Attribution vs self-perception</h3><p class="test"><span class="lbl">Quick test</span>Explaining the cause of a behaviour or a failure (mine or someone else&#x27;s)? → attribution. Inferring my own attitude from my own behaviour? → self-perception.</p><div class="cols"><div><b>Attribution theory &amp; actor–observer</b><p>Causes judged by stability, locus, controllability; my failures = situation, others&#x27; = personality.</p><p class="eg">e.g. A customer blames the airline for a delay.</p></div><div><b>Self-perception</b><p>Attitude inferred from own behaviour.</p><p class="eg">e.g. &#x27;I always buy it, so I must love it.&#x27;</p></div></div></article><article class="pair"><h3>Confirmation bias vs cognitive dissonance</h3><p class="test"><span class="lbl">Quick test</span>Biased search for information in general? → confirmation bias. Driven by tension after a choice or commitment? → dissonance. After a purchase, often both: name both.</p><div class="cols"><div><b>Confirmation bias</b><p>Seeking and believing information that confirms existing beliefs (Wason).</p><p class="eg">e.g. Fans dismiss negative reviews.</p></div><div><b>Cognitive dissonance</b><p>Reducing tension between a choice and contrary information.</p><p class="eg">e.g. Avoiding bad reviews of the car you just bought.</p></div></div></article><article class="pair"><h3>Anchoring vs compromise effect</h3><p class="test"><span class="lbl">Quick test</span>A number sets the reference for judging a price? → anchoring. A third option changes which option gets chosen? → compromise (or decoy).</p><div class="cols"><div><b>Anchoring &amp; adjustment</b><p>An initial value biases later estimates.</p><p class="eg">e.g. &#x27;Was €399, now €249&#x27;; social security digits study.</p></div><div><b>Compromise effect</b><p>Extremes push choice to the middle.</p><p class="eg">e.g. Small / medium / large plans.</p></div></div></article><article class="pair"><h3>Observational learning vs social proof</h3><p class="test"><span class="lbl">Quick test</span>Learning a new behaviour by watching a model and its consequences? → observational learning. Complying because many others do it? → social proof.</p><div class="cols"><div><b>Observational learning</b><p>Imitating models (parents, influencers).</p><p class="eg">e.g. Teens copying a YouTuber&#x27;s routine.</p></div><div><b>Social proof (Cialdini)</b><p>Following what many similar others do.</p><p class="eg">e.g. &#x27;Bestseller&#x27;, &#x27;3,000 five-star reviews&#x27;.</p></div></div></article><article class="pair"><h3>Foot-in-the-door vs door-in-the-face vs low-ball</h3><p class="test"><span class="lbl">Quick test</span>Small request first → foot-in-the-door (consistency). Huge request first, then smaller → door-in-the-face (reciprocity). Deal changed after a commitment → low-ball (consistency).</p><div class="cols"><div><b>Foot-in-the-door</b><p>Small yes, then a bigger request.</p><p class="eg">e.g. Sign a petition, then donate.</p></div><div><b>Door-in-the-face</b><p>Refused big request, then the real one feels like a concession.</p><p class="eg">e.g. Ask €100, then settle for €20.</p></div><div><b>Low-ball</b><p>Commit first, then the terms get worse.</p><p class="eg">e.g. Car price rises after the handshake.</p></div></div></article><article class="pair"><h3>Attitude–behaviour gap vs limits of self-report</h3><p class="test"><span class="lbl">Quick test</span>People truly like it but don&#x27;t buy (context, habit, price win)? → attitude–behaviour gap. People only say they like it (biased answers)? → limits of self-report. Often both.</p><div class="cols"><div><b>Attitude–behaviour gap</b><p>Real attitudes predict behaviour weakly (r ≈ .15).</p><p class="eg">e.g. Likes organic food, buys the cheapest.</p></div><div><b>Limits of self-report</b><p>Answers distorted by social desirability, demand characteristics.</p><p class="eg">e.g. Says they recycle; the bin audit says no.</p></div></div></article>
+</div>
+
+<!-- ================= DRILL ================= -->
+<div id="p-drill" hidden>
+  <div class="controls">
+    <button class="btn primary" id="dr-start" type="button">Start 60 rounds</button>
+    <select id="dr-time" aria-label="Seconds per clue"><option value="10">10 s per clue</option><option value="6">6 s per clue</option><option value="15">15 s per clue</option></select>
+    <span class="count" id="dr-count"></span>
+  </div>
+  <div class="qcard" id="dr-card">
+    <div class="stats"><div><b id="dr-score">0</b><span>CORRECT</span></div><div><b id="dr-streak">0</b><span>STREAK</span></div><div><b id="dr-round">0/60</b><span>ROUND</span></div></div>
+    <div class="timer"><div id="dr-bar"></div></div>
+    <p class="clue" id="dr-clue">Name the theory behind each one-line clue before the bar runs out. Keys 1–4 pick an answer, Enter goes to the next clue.</p>
+    <div class="opts" id="dr-opts"></div>
+    <div class="fb" id="dr-fb" hidden></div>
+    <div class="controls" style="margin:14px 0 0"><button class="btn" id="dr-next" type="button" hidden>Next clue →</button></div>
+    <div class="missed" id="dr-missed" hidden></div>
+  </div>
+</div>
+
+<!-- ================= LAST LOOK ================= -->
+<div id="p-last" hidden>
+  <span class="eyebrow">Read this tomorrow morning</span>
+  <h2>Last look</h2>
+  <h3>Exam tactics</h3>
+  <ol>
+    <li><b>Read all 5 cases first</b>, quickly, and note the theories you spot in the margin.</li>
+    <li><b>Pick the 2 cases where you spot the most theories</b>, not the ones that look easiest.</li>
+    <li><b>Split your time equally</b> between the two cases and keep 5 minutes to reread.</li>
+    <li><b>Aim for 4 to 6 theories per case.</b> Depth on each beats a long list of names.</li>
+    <li><b>One paragraph per theory</b>, and use the case's own words as evidence.</li>
+    <li>Two theories look alike? Name the precise one, or both, and justify (see Pairs).</li>
+  </ol>
+  <div class="tpl">
+    <span class="eyebrow">Answer template, one paragraph per theory</span>
+    <ol>
+      <li><b>Name</b> the theory, with the author or study.</li>
+      <li><b>Explain</b> it: definition + mechanism (why it happens).</li>
+      <li><b>Quote the case</b>: the fact that shows it.</li>
+      <li><b>Connect</b>: "this shows that…"</li>
+      <li><b>So what</b>: implication or recommendation, with a predicted effect.</li>
+    </ol>
+  </div>
+  <p class="eyebrow">Example</p>
+  <p class="example">The <b>endowed progress effect</b> (Nunes &amp; Drèze, 2006) says that giving people artificial progress toward a goal increases their motivation to finish it, because the goal feels already started and closer. In the case, BeanBar plans to give "2 free stamps at sign-up" on a 10-stamp card. Customers still need to buy 8 coffees, but the card feels 20% done. BeanBar should implement this: we can expect more cards completed and faster repeat visits, as in the car wash study.</p>
+  <h3>Names &amp; numbers to drop in</h3>
+  <div class="tbl"><table><tr><th>Study / author</th><th>What to remember</th><th>Use for</th></tr><tr><td>von Neumann &amp; Morgenstern (1944)</td><td>Expected utility: the &#x27;rational&#x27; consumer the course argues against</td><td>Intro of any answer on irrationality</td></tr><tr><td>Kiss vs Lindt</td><td>1¢ vs 15¢ → 73% Lindt; FREE vs 14¢ → 69% Kiss</td><td>Zero-price effect</td></tr><tr><td>Pepsi Paradox</td><td>Blind: 51% Pepsi vs 44% Coke. Branded: 65% Coke vs 23% Pepsi. Ventral putamen vs medial prefrontal cortex</td><td>Brand equity, constructed perception</td></tr><tr><td>Ordabayeva &amp; Chandon (2013)</td><td>Elongated packs look larger</td><td>Constructed perception</td></tr><tr><td>Wine price study</td><td>Same wine tastes better at $45/$90 than at $5/$10</td><td>Price–quality inference</td></tr><tr><td>Vicary</td><td>Admitted faking &#x27;Eat popcorn&#x27; data</td><td>Subliminal doesn&#x27;t work</td></tr><tr><td>Lake Shore Drive</td><td>Narrowing lines → 36% fewer crashes</td><td>Supraliminal</td></tr><tr><td>Van den Bergh, Heuvinck et al. (2016)</td><td>Fewer path markers to the goal → faster walking</td><td>Goal gradient, path partitioning</td></tr><tr><td>Gorn (1982)</td><td>Liked music → 79% chose the pen; disliked → 30%</td><td>Classical conditioning</td></tr><tr><td>Little Albert</td><td>Fear of a white rat → fear of white furry objects</td><td>Stimulus generalisation</td></tr><tr><td>Miller</td><td>Short-term memory holds 7 ± 2 items; chunking extends it</td><td>Memory structure</td></tr><tr><td>Schacter*</td><td>7 sins of memory</td><td>Memory failures</td></tr><tr><td>&#x27;Light&#x27; study</td><td>315 g pack: 30.4 g eaten vs 21.6 g for 400 g; light ↔ healthy is faster (1109 vs 1349 ms)</td><td>Associative network</td></tr><tr><td>Kahneman &amp; Tversky</td><td>Prospect theory: reference point, loss aversion, diminishing sensitivity</td><td>Goals, framing</td></tr><tr><td>Nunes &amp; Drèze (2006)</td><td>10-stamp card with 2 free beats 8-stamp card</td><td>Endowed progress</td></tr><tr><td>Maslow (1943) / McClelland (1961)</td><td>Hierarchy vs learned needs (achievement, affiliation, power)</td><td>Needs</td></tr><tr><td>Deci &amp; Ryan (2000)</td><td>Autonomy, competence, relatedness</td><td>SDT, crowding-out</td></tr><tr><td>Higgins*; Werth &amp; Förster (2006)</td><td>Promotion vs prevention; focus-compatible products rated higher</td><td>Regulatory focus</td></tr><tr><td>Zajonc</td><td>Repetition increases liking (&#x27;zebulons&#x27;)</td><td>Mere exposure</td></tr><tr><td>Petty &amp; Cacioppo</td><td>Central vs peripheral route</td><td>ELM</td></tr><tr><td>Langer*</td><td>&#x27;Because&#x27; copier experiment</td><td>Automaticity</td></tr><tr><td>Cialdini</td><td>Consistency, reciprocity, scarcity, social proof, liking, authority</td><td>Persuasion</td></tr><tr><td>Wicker (1969)</td><td>Average attitude–behaviour correlation r = .15</td><td>Attitude–behaviour gap</td></tr><tr><td>Festinger</td><td>Cognitive dissonance</td><td>Post-purchase, sunk cost</td></tr><tr><td>SEO / mobile</td><td>Top 3 results get 60% of clicks; mobile ≈ 73% of e-commerce traffic, desktop spends more per visit</td><td>Information search</td></tr><tr><td>Brehm*</td><td>Reactance</td><td>Hard sell backfires</td></tr><tr><td>Goldstein &amp; Gigerenzer (2002)</td><td>Recognition heuristic</td><td>Brand awareness</td></tr><tr><td>Kahneman &amp; Tversky (1972 / 1973 / 1974)</td><td>Representativeness / availability / anchoring</td><td>Heuristics</td></tr><tr><td>Social security digits study</td><td>High digits bid $56 vs $16 for low digits (216–346% higher)</td><td>Anchoring</td></tr><tr><td>Pareto</td><td>2.5% of customers = 80% of sales for the average packaged-goods brand</td><td>Segmentation</td></tr><tr><td>McCrae &amp; Costa (1987)</td><td>Big Five (OCEAN)</td><td>Personality</td></tr><tr><td>Belk*; Aaker*</td><td>Extended self; 5 brand personality dimensions</td><td>Identity, brand personality</td></tr><tr><td>Park &amp; John (2010)</td><td>Brand personalities rub off on consumers</td><td>Self-congruity</td></tr><tr><td>Morales &amp; Fitzsimons (2007)</td><td>Products touching &#x27;disgusting&#x27; products are rated lower</td><td>Product contagion</td></tr><tr><td>Loewenstein*</td><td>Hot–cold empathy gap</td><td>Impulse, self-control</td></tr><tr><td>Adams*</td><td>Equity theory</td><td>Fairness, satisfaction</td></tr><tr><td>Bem</td><td>Self-perception theory</td><td>Attitudes from behaviour</td></tr></table></div>
+  <p class="foot">* Author not named on the slides; standard attribution from the literature. Safe to cite, but the theory name matters more than the author.</p>
+</div>
+
 <!-- ================= FLASHCARDS ================= -->
 <div id="p-cards" hidden>
   <div class="controls">
@@ -770,8 +855,8 @@ const QUIZ=[
 
 /* tabs */
 const tabs=document.querySelectorAll('nav.tabs .seg button');
-function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['notes','theories','cases','cards','quiz'].forEach(p=>document.getElementById('p-'+p).hidden=p!==t);window.scrollTo(0,0)}
-tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['notes','theories','cases','pairs','drill','last','cards','quiz'].forEach(p=>document.getElementById('p-'+p).hidden=p!==t);window.scrollTo(0,0)}
+tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);b.scrollIntoView({inline:'nearest',block:'nearest'})}));
 
 function fillFilter(sel){sel.innerHTML='<option value="0">All sessions</option>'+Object.entries(S).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join('')}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -858,6 +943,59 @@ document.getElementById('cs-reveal').onclick=()=>{const a=document.getElementByI
 document.getElementById('cs-next').onclick=()=>{ci=(ci+1)%CASES.length;csRender()};
 document.getElementById('cs-prev').onclick=()=>{ci=(ci-1+CASES.length)%CASES.length;csRender()};
 csRender();
+
+const DRILL=[["A brand checks what customers feel, think and actually do after seeing its ad.", 1], ["90% of surveyed people say they recycle, but bin audits show only 30% do.", 2], ["Shoppers pay €40 more for identical jeans because of the logo.", 3], ["Users scroll past banner ads without ever noticing them.", 4], ["An ad ends mid-sentence: 'Find out what happens next Monday…'", 5], ["A TV spot that worked for months suddenly has no effect any more.", 6], ["The same chocolate tastes better when served with a high price tag in a luxury store.", 7], ["A yogurt pot quietly shrinks from 125 g to 115 g at the same price.", 8], ["Slow background music makes shoppers walk slower and buy more, without them noticing.", 9], ["A perfume is always shown with the same sunny beach and the same famous song.", 10], ["A supermarket's own-brand shampoo copies the leader's bottle shape and colour.", 11], ["People say 'pass me a Kleenex' for any brand of tissue.", 12], ["A bank charges a fee each time you overdraw, and you stop overdrawing.", 13], ["A phone game gives rare items at random after an unpredictable number of plays.", 14], ["Teenagers adopt a skincare routine they saw a YouTuber use.", 15], ["A radio ad gives a 14-digit phone number that nobody can remember.", 16], ["A cereal brand brings back its 1990s packaging to trigger childhood memories.", 17], ["Viewers remember a funny ad but credit it to the competitor.", 18], ["'Don't lose your 2,000 points' works better than 'Earn 2,000 points'.", 19], ["A new app shows your profile as '30% complete' right after sign-up.", 20], ["Language-app users quit most often around lesson 15 of 30.", 21], ["Customers one stamp away from a free sandwich come back within two days.", 22], ["An ad for a sleek new phone makes yours suddenly feel old.", 23], ["A home alarm is sold with 'Your family's safety comes first'.", 24], ["A luxury car is advertised with 'Take control of the road'.", 25], ["A laptop ad lists only RAM, GHz and battery capacity.", 26], ["Volunteers who start receiving a small fee end up volunteering less.", 27], ["An insurer switches from 'Live boldly' to 'Avoid costly mistakes' for cautious clients and sales rise.", 28], ["A brand uses a reaction-time test because people won't admit their real opinion.", 29], ["A logo seen on every bus stop of a commute slowly becomes liked.", 30], ["A €1 gum ad uses a celebrity, while a mortgage ad lists detailed arguments.", 31], ["A store offers a free tasting and the shopper then feels obliged to buy.", 32], ["Consumers praise organic food in surveys but keep buying the cheapest option.", 33], ["Someone keeps paying for a gym they never use and says 'it motivates me anyway'.", 34], ["Buyers read dozens of reports before buying a house, but grab the usual toothpaste.", 35], ["A loyal fan dismisses every negative review of their favourite phone as fake.", 36], ["Asked to list pizza brands, consumers name only three; the rest are never considered.", 37], ["A cinema sells popcorn: small €4, medium €7, large €7.50.", 38], ["A restaurant adds a €250 bottle to its list, and the €60 bottle starts selling more.", 39], ["A TV looks great alone in the store but loses once placed next to rivals.", 40], ["A pushy salesperson insists, and the customer walks out without buying.", 41], ["A shopper grabs the usual brand in 2 seconds without thinking.", 42], ["A tourist picks the international chain they know over unknown local restaurants.", 43], ["A wine with a French-sounding name is assumed to be high quality.", 44], ["After a plane crash in the news, travel insurance sales jump.", 45], ["A price tag shows 'Was €399, now €249'.", 46], ["A travel brand targets curious, imaginative people with 'Discover the unknown'.", 47], ["A collector feels personally hurt when someone scratches his vintage car.", 48], ["Consumers describe a brand as 'rugged and outdoorsy', like a person.", 49], ["Some shoppers choose clothes based on what others will think; others ignore it.", 50], ["A customer blames the airline for a delay, but blames traffic when they are late themselves.", 51], ["A charity ad shows a sad child to trigger donations.", 52], ["Shoppers avoid a loaf of bread placed next to cat litter.", 53], ["A buyer keeps thinking 'I should have bought the other laptop'.", 54], ["Hungry shoppers fill their carts with snacks they don't need.", 55], ["A hyped restaurant is decent, but customers leave disappointed.", 56], ["Loyal customers are furious that new clients get a better price.", 57], ["A buyer expects a new car to make them happy for years; the joy fades within weeks.", 58], ["After writing a review for a reward, a customer concludes they really like the brand.", 59], ["A drink launched at the peak of flu season seems to 'cure' colds.", 60]];
+
+/* speed drill */
+let dr=[],di=0,dScore=0,dStreak=0,dMissed=[],dTimer=null,dLeft=0,dDone=true;
+const $=id=>document.getElementById(id);
+function drPickOptions(ans){
+  const t=TH[ans-1],same=TH.map((x,i)=>i+1).filter(n=>n!==ans&&TH[n-1][0]===t[0]);
+  const pool=new Set([ans]);
+  if(same.length)pool.add(same[Math.floor(Math.random()*same.length)]);
+  while(pool.size<4){pool.add(1+Math.floor(Math.random()*TH.length))}
+  return shuffle([...pool]);
+}
+function drStop(){clearInterval(dTimer);dTimer=null}
+function drRound(){
+  drStop();
+  if(di>=dr.length){drEnd();return}
+  dDone=false;
+  const [clue,ans]=dr[di];
+  $('dr-round').textContent=(di+1)+'/'+dr.length;
+  $('dr-clue').textContent=clue;
+  $('dr-fb').hidden=true;$('dr-next').hidden=true;
+  const opts=$('dr-opts');opts.innerHTML='';
+  drPickOptions(ans).forEach((n,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=(k+1)+'  '+TH[n-1][1];b.dataset.n=n;b.onclick=()=>drAnswer(n);opts.append(b)});
+  const total=+$('dr-time').value*1000,start=Date.now();
+  $('dr-bar').style.width='100%';
+  dTimer=setInterval(()=>{const left=Math.max(0,total-(Date.now()-start));$('dr-bar').style.width=(left/total*100)+'%';if(!left)drAnswer(0)},100);
+}
+function drAnswer(n){
+  if(dDone)return;dDone=true;drStop();
+  const ans=dr[di][1],ok=n===ans;
+  [...$('dr-opts').children].forEach(b=>{b.disabled=true;if(+b.dataset.n===ans)b.classList.add('right');else if(+b.dataset.n===n)b.classList.add('wrong')});
+  if(ok){dScore++;dStreak++}else{dStreak=0;dMissed.push(dr[di])}
+  $('dr-score').textContent=dScore;$('dr-streak').textContent=dStreak;
+  const fb=$('dr-fb');fb.textContent=(ok?'Correct. ':(n?'No: ':'Time\'s up: '))+TH[ans-1][1]+'. Clue to remember: '+TH[ans-1][2];fb.hidden=false;
+  $('dr-next').hidden=false;$('dr-next').focus();
+}
+function drEnd(){
+  dDone=true;$('dr-opts').innerHTML='';$('dr-next').hidden=true;$('dr-fb').hidden=true;$('dr-bar').style.width='0';
+  $('dr-clue').textContent='Done: '+dScore+' / '+dr.length+' ('+Math.round(dScore/dr.length*100)+'%).'+(dMissed.length?' Review the ones you missed below, then run it again.':' Perfect run.');
+  const m=$('dr-missed');m.innerHTML='';
+  if(dMissed.length){const h=el('p','eyebrow','Missed ('+dMissed.length+')');const ul=el('ul');dMissed.forEach(([c,a])=>{const li=el('li');li.append(el('b',null,TH[a-1][1]+': '),document.createTextNode(c));ul.append(li)});m.append(h,ul);m.hidden=false}
+  $('dr-start').textContent='Run again';
+}
+$('dr-start').onclick=()=>{dr=shuffle(DRILL.slice());di=0;dScore=0;dStreak=0;dMissed=[];$('dr-score').textContent=0;$('dr-streak').textContent=0;$('dr-missed').hidden=true;$('dr-start').textContent='Restart';drRound()};
+$('dr-next').onclick=()=>{di++;drRound()};
+document.addEventListener('keydown',e=>{
+  if($('p-drill').hidden||e.target.matches('input,textarea,select'))return;
+  if(!dDone&&/^[1-4]$/.test(e.key)){const b=$('dr-opts').children[+e.key-1];if(b)b.click()}
+  else if(dDone&&e.key==='Enter'&&!$('dr-next').hidden&&document.activeElement!==$('dr-next')){e.preventDefault();$('dr-next').click()}
+});
+const _show=show;show=function(t){if(t!=='drill')drStop();_show(t)};
+$('dr-count').textContent=DRILL.length+' clues';
 
 /* full screen: real Fullscreen API where allowed, plus a focus mode that hides the page header (fallback on iPhone) */
 const fsBtn=document.getElementById('fs-btn');
