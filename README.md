@@ -1,5 +1,5 @@
 # CB Exam Kit
 
-Revision notes, flashcards and a practice quiz for the IESEG Consumer Behaviour course (sessions 1–8).
+Revision kit for the IESEG Consumer Behaviour exam: notes for sessions 1–8, 60 theory recognition cards, 12 practice cases with model answers, flashcards and a quiz.
 
-Open `index.html` in a browser.
+Live: https://dibrou818.github.io/cb-exam-kit/
