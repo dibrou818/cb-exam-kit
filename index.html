@@ -1,0 +1,746 @@
+<title>CB Exam Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one calm reading column; segmented control for modes; monochrome, colour only for right/wrong */
+:root{
+  --bg:#ffffff; --surface:#f5f5f7; --fg:#1d1d1f; --text:#424245; --muted:#86868b; --line:#e8e8ed;
+  --pill:#1d1d1f; --on-pill:#ffffff; --good:#0a8a4a; --good-soft:#e8f6ee; --bad:#d70015; --bad-soft:#fdecee;
+  --f:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000000; --surface:#1c1c1e; --fg:#f5f5f7; --text:#c7c7cc; --muted:#8e8e93; --line:#2c2c2e;
+  --pill:#f5f5f7; --on-pill:#000000; --good:#30d158; --good-soft:#0f2a18; --bad:#ff453a; --bad-soft:#2e1412; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#1c1c1e; --fg:#f5f5f7; --text:#c7c7cc; --muted:#8e8e93; --line:#2c2c2e;
+  --pill:#f5f5f7; --on-pill:#000000; --good:#30d158; --good-soft:#0f2a18; --bad:#ff453a; --bad-soft:#2e1412; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--f);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.top{padding-block:56px 8px}
+h1{font-size:2.6rem;font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:0;color:var(--fg)}
+.sub{color:var(--muted);margin:.6rem 0 0;font-size:1rem}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+nav.tabs .wrap{display:flex;padding-block:14px}
+.seg{display:inline-flex;background:var(--surface);border-radius:12px;padding:3px;gap:2px;max-width:100%;overflow-x:auto}
+nav.tabs button{font:500 .9rem var(--f);background:none;border:0;color:var(--muted);padding:8px 16px;border-radius:9px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+button:focus-visible,select:focus-visible,a:focus-visible,.flash:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+main{padding-block:16px 96px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 48px}
+.toc a{font-size:.82rem;font-weight:500;text-decoration:none;color:var(--fg);background:var(--surface);padding:6px 12px;border-radius:99px}
+.toc a:hover{background:var(--line)}
+section.s{padding-top:24px;margin-bottom:64px;scroll-margin-top:72px}
+.eyebrow{font-size:.78rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+h2{font-size:1.9rem;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:.2rem 0 1.2rem;color:var(--fg);text-wrap:balance}
+h3{font-size:1.1rem;font-weight:600;letter-spacing:-.01em;margin:2.2rem 0 .5rem;color:var(--fg)}
+p,li{max-width:65ch}
+p{margin:.5rem 0}
+ul,ol{padding-left:1.15rem;margin:.4rem 0}
+li{margin:.35rem 0}
+li::marker{color:var(--muted)}
+b,strong{font-weight:600;color:var(--fg)}
+i{color:var(--fg)}
+.key{background:var(--surface);padding:18px 20px;margin:20px 0;border-radius:16px;color:var(--fg)}
+.key b:first-child{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.ex{color:var(--muted);font-size:.92rem}
+.tbl{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font-size:.9rem;min-width:460px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+th{font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td:first-child{color:var(--fg);font-weight:500}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--fg);font-size:1.05rem}
+.framework{background:var(--surface);border-radius:20px;padding:24px;margin:24px 0 20px}
+.framework .eyebrow{display:block;margin-bottom:4px}
+.framework ol{margin:.8rem 0 0;padding-left:1.2rem}
+.framework li{margin:.5rem 0}
+/* cards + quiz */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+select,.btn{font:500 .9rem var(--f);padding:10px 16px;border-radius:99px;border:0;background:var(--surface);color:var(--fg);cursor:pointer}
+.btn.primary{background:var(--pill);color:var(--on-pill)}
+.count{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.88rem;margin-left:auto}
+.flash{background:var(--surface);border-radius:24px;min-height:300px;padding:36px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px;cursor:pointer;user-select:none}
+.flash .q{font-size:1.5rem;font-weight:600;letter-spacing:-.02em;line-height:1.3;color:var(--fg);text-wrap:balance}
+.flash .a{border-top:1px solid var(--line);padding-top:16px;color:var(--text)}
+.flash .hint{color:var(--muted);font-size:.85rem}
+.qcard{background:var(--surface);border-radius:24px;padding:28px}
+.qcard .q{font-size:1.25rem;font-weight:600;letter-spacing:-.015em;line-height:1.35;color:var(--fg);margin:6px 0 20px;text-wrap:balance}
+.opts{display:grid;gap:8px}
+.opt{font:500 .95rem var(--f);text-align:left;padding:14px 16px;border-radius:14px;border:1px solid transparent;background:var(--bg);color:var(--fg);cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--line)}
+.opt[disabled]{cursor:default}
+.opt.right{background:var(--good-soft);border-color:var(--good);color:var(--fg)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--fg)}
+.why{margin-top:16px;font-size:.93rem;color:var(--text)}
+.score{font-weight:600}
+.tag{font-size:.75rem;font-weight:600;color:var(--muted)}
+@media (max-width:480px){h1{font-size:2.1rem}h2{font-size:1.6rem}.flash .q{font-size:1.25rem}}
+@media (prefers-reduced-motion:no-preference){.opt,.toc a,nav.tabs button{transition:background .2s,border-color .2s,box-shadow .2s}}
+</style>
+
+<header class="top"><div class="wrap">
+  <h1>CB Exam Kit</h1>
+  <p class="sub">Consumer Behaviour · 8 sessions · Exam is 50% of the grade</p>
+</div></header>
+
+<nav class="tabs"><div class="wrap"><div class="seg" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="notes" id="t-notes">Notes</button>
+  <button role="tab" aria-selected="false" data-tab="cards" id="t-cards">Flashcards</button>
+  <button role="tab" aria-selected="false" data-tab="quiz" id="t-quiz">Quiz</button>
+</div></div></nav>
+
+<main class="wrap">
+
+<!-- ================= NOTES ================= -->
+<div id="p-notes">
+<div class="framework">
+  <span class="eyebrow">How to answer a case question</span><b style="font-size:1.15rem">Diagnose → Theory → Mechanism → Intervention → Prediction</b>
+  <p style="margin:.4rem 0 0">Always <b>name the theory explicitly</b>.</p>
+  <ol>
+    <li><b>Diagnose the bottleneck</b>: where in the journey does it break? (attention, perception, memory, motivation, attitude, decision, post-purchase)</li>
+    <li><b>Name the theory</b> and the researcher (e.g. "goal-gradient effect", "ELM peripheral route", "Weber's law").</li>
+    <li><b>Explain the mechanism</b>: why does the theory produce this behaviour?</li>
+    <li><b>Propose an intervention</b> that follows from the mechanism.</li>
+    <li><b>Predict the outcome</b> (what changes, by how much, for whom) and note a limitation or ethical point.</li>
+  </ol>
+</div>
+
+<div class="toc">
+  <a href="#s1">1 · Intro & branding</a><a href="#s2">2 · Attention & perception</a><a href="#s3">3 · Learning & memory</a><a href="#s4">4 · Motivation</a><a href="#s5">5 · Attitudes & persuasion</a><a href="#s6">6 · Decision-making</a><a href="#s7">7 · Personality</a><a href="#s8">8 · Emotions & evaluation</a>
+</div>
+
+<section class="s" id="s1">
+<span class="eyebrow">Session 1</span><h2>Introduction to Consumer Behaviour</h2>
+<h3>Homo economicus vs real consumers</h3>
+<p>Classical economics (von Neumann &amp; Morgenstern, 1944, expected utility) assumes a fully rational consumer. The opening examples show this is wrong:</p>
+<ul>
+  <li><b>Value of time / relative thinking:</b> people will travel to save £5 on a £25 item but not £5 on a £200 item. Same £5, judged relative to the price.</li>
+  <li><b>Price endings:</b> £29.99 feels much cheaper than £30.23 (left-digit effect).</li>
+  <li><b>Zero-price effect (Hershey's Kiss vs Lindt truffle):</b> at 1¢ vs 15¢, 73% pick Lindt. Drop both by 1¢ (FREE vs 14¢) and 69% pick the Kiss. The price gap is identical; "free" is not just a low price, it's a special emotional reference point.</li>
+</ul>
+<div class="key"><b>Key idea:</b> consumers are not necessarily rational, but they are <b>predictable</b> if we understand the forces guiding perceptions, decisions, actions and evaluations. Even more predictable with overarching theories + contextual data.</div>
+
+<h3>Definition and scope</h3>
+<p><b>Consumer behaviour (AMA):</b> the study of how customers, both individuals and organisations, satisfy their needs and wants by <b>choosing, purchasing, using and disposing</b> of goods, ideas and services.</p>
+<ul>
+  <li><b>Domains:</b> products, services, ideas (e.g. social campaigns), experiences (spending is shifting toward experiences).</li>
+  <li><b>Consumer actions:</b> the totality of decisions: whether, what, why, how often, when, where, how much, how long.</li>
+  <li><b>ABC model</b> of responses: <b>A</b>ffect (what you feel), <b>B</b>ehaviour (what you do), <b>C</b>ognition (what you think).</li>
+</ul>
+<h3>Why study it, and why it's hard</h3>
+<ul>
+  <li>Why: understand our own behaviour; understand and influence others (business performance, anticipating needs, helping consumers achieve their aims / public policy).</li>
+  <li>Why hard: (1) our <b>intuitions are often wrong</b> (the classmates-estimate exercise shows we project our own behaviour onto others, the false-consensus effect); (2) even with research, mistakes get made.</li>
+  <li>Ogilvy: "Consumers don't think how they feel. They don't say what they think and they don't do what they say."</li>
+</ul>
+<p><b>Why survey answers can be inaccurate:</b> people don't know why they act; can't describe sub-conscious behaviours/emotions; post-rationalisation/self-deception; inaccurate memory of past behaviour; poor at predicting future behaviour; and they withhold due to <b>social desirability bias</b>, <b>demand characteristics</b> and privacy.</p>
+<ul>
+  <li><b>Applied research:</b> relationships between variables in specific marketing contexts. <b>Basic research:</b> general relationships between variables.</li>
+  <li>Data sources: <b>ask</b> people, <b>watch</b> people, <b>test</b> people (experiments).</li>
+</ul>
+
+<h3>CB and brands: the Pepsi Paradox</h3>
+<div class="tbl"><table>
+<tr><th>Test</th><th>Prefer Pepsi</th><th>Prefer Coke</th><th>Similar</th><th>Brain area (fMRI)</th></tr>
+<tr><td>Blind</td><td class="num">51%</td><td class="num">44%</td><td class="num">5%</td><td>Ventral putamen (evaluating flavour / reward)</td></tr>
+<tr><td>Branded</td><td class="num">23%</td><td class="num">65%</td><td class="num">12%</td><td>Medial prefrontal cortex (higher thinking, memories, self-image)</td></tr>
+</table></div>
+<p class="ex">Lesson: the brand changes the actual experience of taste. Perception is shaped by brand associations stored in memory, not just by the product.</p>
+<ul>
+  <li><b>Brand:</b> name, term, design, symbol or feature that identifies one seller's offer as distinct from others.</li>
+  <li><b>Brand equity:</b> a brand's power derived from goodwill and name recognition earned over time → higher sales volume and higher margins.</li>
+  <li><b>Branding:</b> the process of giving brand-infused meaning to a product/service/experience.</li>
+</ul>
+<p><b>How consumers use brands:</b></p>
+<ul>
+  <li><b>Utilitarian:</b> signal of quality/performance (unobservable before purchase); simplifies and speeds up decisions.</li>
+  <li><b>Relationship:</b> ego-expressive, make a personal statement, be part of a community, self-enhance.</li>
+</ul>
+<p><b>Branding tactics:</b> brand identity (name, logo, colour, packaging, slogan) using all sensory modalities: sight, sound (Harley-Davidson engine), touch, taste, smell (sensory marketing; Louboutin red sole, IKEA colours). Then build a <b>brand image and brand personality</b> (e.g. a car brand seen as safe, reliable, family → "protective parent").</p>
+<p><b>Brand equity, value to the firm:</b> customer-brand relationship = competitive advantage → repeat purchases, predictable demand (CLV), barriers to market entry.</p>
+</section>
+
+<section class="s" id="s2">
+<span class="eyebrow">Session 2</span><h2>Attention and Perception</h2>
+<h3>The perceptual process</h3>
+<p><b>Exposure → Attention → Perception (comprehension)</b>. Exposure is contact; attention is focus; perception is the method of registration.</p>
+<ul>
+  <li><b>Sensation:</b> reception of stimulation and initial encoding into the nervous system (biochemical/neurological).</li>
+  <li><b>Perception:</b> interpreting and understanding sensory information by relating it to what is already in memory. (Café Wall illusion: the lines are parallel; perception says otherwise.)</li>
+  <li><b>Attention:</b> focusing on one or more stimuli while potentially ignoring others.</li>
+</ul>
+<h3>Types of attention</h3>
+<ul>
+  <li><b>Voluntary</b> (we choose to pay attention): <b>limited</b> (can't attend to everything) and <b>selective</b> (choose what to attend to and what not).</li>
+  <li><b>Involuntary</b> (something grabs us), or a combination. Capacity is limited, information can be too much, we use <b>filters</b>; <b>cocktail party effect</b> = personally relevant stimuli (your name) break through the filter.</li>
+</ul>
+<h3>How to get attention</h3>
+<p><b>Gain exposure:</b> select pivotal moments, targeted messages, advertising in novel locations (pop-up modals online).</p>
+<p><b>Stimuli that capture attention:</b></p>
+<ul>
+  <li><b>Personally relevant:</b> addressed to "you", sources similar to you, stories like yours, appeals to your goals/values/emotions.</li>
+  <li><b>Pleasant:</b> attractive people, cuteness, music, humour.</li>
+  <li><b>Surprising:</b> unusual, stimulates curiosity, requires resolution. <b>Zeigarnik effect</b>: we attend to and remember incomplete/interrupted information better (teaser ads, cliffhangers).</li>
+  <li><b>Easy to process:</b> simple ads with a high signal-to-noise ratio, more prominent, less competition from other stimuli.</li>
+</ul>
+<p>Clutter-breaking trends: shocking stimuli, experiential marketing, guerrilla marketing, ambush advertising, sophisticated pop-ups, product placement.</p>
+<p><b>Prevent habituation:</b> familiar stimuli lose power (highly repeated, simple, low intensity). People are attuned to change → vary ads, packaging. <b>The power of NEW:</b> novelty releases dopamine in the <b>ventral striatum</b> (reward system). Gradual logo evolution.</p>
+
+<h3>Perception</h3>
+<div class="key"><b>Perception ≠ truth.</b> Perception is constructed = interpretation. "Want to change reality? Be an engineer. Want to change perception? Be a marketer." Reality IS perception.</div>
+<p>Perception is built from <b>sensory inputs (5 senses) + context + prior knowledge, beliefs and motivations</b>.</p>
+<ul>
+  <li><b>Elongation bias</b> (Ordabayeva &amp; Chandon, 2013): more elongated containers are perceived as larger.</li>
+  <li><b>Miracle fruit:</b> makes sour taste sweet; sensory input can be manipulated.</li>
+  <li><b>Context and prior knowledge</b> help interpretation but cause bias: brand, price, store location (Danone case).</li>
+  <li><b>Wine and price:</b> the same wine tastes better (and the brain registers more pleasure) when labelled $45/$90 than $5/$10. Expensive wine is <i>perceived</i> to taste better.</li>
+</ul>
+<p><b>Price as a special input</b> works through all three channels: context ("this store is expensive", price image); belief (price–quality inference, "must be good if it costs so much"); motivation ("I spent so much, I want to like it" / "my expectations are high").</p>
+
+<h3>Detecting stimuli: thresholds</h3>
+<ul>
+  <li><b>Just Noticeable Difference (JND):</b> the smallest change needed to detect a difference between two similar stimuli.</li>
+  <li><b>Weber's Law:</b> the ability to detect a change depends on the strength of the original stimulus (ΔI / I = k). A €1 rise is noticed on a €5 item, not on a €500 one.</li>
+  <li>Applications: <b>shrinkflation</b> (downsizing below the JND), price increases kept small, gradual <b>logo changes</b> below JND; but improvements should be <i>above</i> JND to be noticed.</li>
+</ul>
+<h3>Subliminal vs supraliminal</h3>
+<div class="tbl"><table>
+<tr><th></th><th>Subliminal</th><th>Supraliminal</th></tr>
+<tr><td>Definition</td><td>Below absolute threshold: you couldn't notice it if you wanted to (image flashed 20 ms)</td><td>Above threshold: you could notice it if you tried, but may not notice its effect on you</td></tr>
+<tr><td>Example</td><td>Vicary's "Drink Coca-Cola / Hungry? Eat Popcorn"</td><td>Colour of walls, French vs German music in a wine shop, floor lines</td></tr>
+<tr><td>Evidence</td><td>Vicary admitted faking the data; only weak priming in controlled lab studies</td><td>Robust in real-world settings and replicated in experiments</td></tr>
+</table></div>
+<ul>
+  <li><b>Music:</b> French music → more French wine sold; German music → more German wine.</li>
+  <li><b>Lake Shore Drive (Chicago):</b> lines painted progressively closer together create the illusion of speeding up → drivers brake → 36% fewer crashes.</li>
+  <li><b>Path partitioning</b> (Van den Bergh, Heuvinck et al., 2016): fewer markers between a shopper and the goal → higher motivation → faster walking (links to goal gradient, Session 4).</li>
+</ul>
+</section>
+
+<section class="s" id="s3">
+<span class="eyebrow">Session 3</span><h2>Learning &amp; Memory</h2>
+<p>Learning = changes in thoughts, feelings and behaviours. Marketers influence what consumers learn, and most consumer learning is <b>incidental</b> (not deliberate). Three types: <b>classical conditioning, instrumental (operant) conditioning, observational learning</b>.</p>
+<h3>Classical conditioning (Pavlov)</h3>
+<p>Forming associations between stimuli presented together. Before: food (<b>UCS</b>) → salivation (<b>UCR</b>); the bell is neutral. During: bell + food paired. After: bell (<b>CS</b>) → salivation (<b>CR</b>).</p>
+<p><b>Gorn (1982) pen study:</b> pen shown with liked music → 79% chose it; with disliked music → 30%. The product (CS) takes on the mood (CR) caused by the music (UCS).</p>
+<ul>
+  <li>Common UCS: celebrities/spokespeople, sensations (images, scents, sounds, tastes).</li>
+  <li>Used for (CS): new products, brand extensions, low-differentiation products, image-positioned products.</li>
+  <li><b>Works best with:</b> the right sequence of pairing, repetition, immediacy, uniqueness of the UCS–CS pair, a strong/familiar UCS, and a UCS appropriate to the product. Beware unintended bad conditioning (an irritating sound).</li>
+</ul>
+<p><b>Stimulus generalisation:</b> stimuli similar to the CS evoke the same response (Little Albert: fear of a white rat → fear of white furry objects). Marketing: brand/line extensions, family branding, look-alike packaging and private labels.</p>
+<p><b>Stimulus discrimination:</b> learning to tell the CS apart from similar stimuli so they don't produce the same response. Goal: differentiate and keep meaning. Threats: <b>cannibalisation</b> within the firm, <b>dilution</b> by competitors/public, <b>genericide</b> (brand becomes the generic word: Escalator, Aspirin, Kleenex).</p>
+<p><b>Timeline:</b> <b>acquisition</b> (learning) → <b>extinction</b> (CR fades when CS is repeatedly shown without UCS) → <b>spontaneous recovery</b> (CR reappears; it was suppressed, not forgotten).</p>
+
+<h3>Instrumental / operant conditioning (Skinner)</h3>
+<p>We learn from the <b>consequences of our own behaviour</b>. Difference with classical: in IC we control the behaviour and see its consequence; in CC we don't control events.</p>
+<div class="tbl"><table>
+<tr><th></th><th>Add something</th><th>Remove something</th></tr>
+<tr><td><b>Increase behaviour</b> (reinforcement)</td><td>Positive reinforcement: behaviour → good outcome (loyalty points)</td><td>Negative reinforcement: behaviour → bad outcome avoided (painkiller ends headache)</td></tr>
+<tr><td><b>Decrease behaviour</b> (punishment)</td><td>Positive punishment: unpleasant stimulus introduced (a fine)</td><td>Negative punishment: pleasant stimulus removed (lose your status tier)</td></tr>
+</table></div>
+<p class="ex">Watch the trap: negative <i>reinforcement</i> still <b>increases</b> the behaviour. Ads simulate reinforcement; public service announcements simulate punishment; loyalty programmes use positive reinforcement.</p>
+<ul>
+  <li><b>Continuous reinforcement:</b> faster learning but faster extinction.</li>
+  <li><b>Partial reinforcement:</b> more feasible, more resistant to extinction, less satiation.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Schedule</th><th>Example</th></tr>
+<tr><td>Fixed-ratio</td><td>Every 16th coffee free</td></tr>
+<tr><td>Variable-ratio</td><td>Every ??th coffee free (most resistant to extinction; slot machines)</td></tr>
+<tr><td>Fixed-interval</td><td>One free coffee every 30 days</td></tr>
+<tr><td>Variable-interval</td><td>One free coffee every ?? days</td></tr>
+</table></div>
+<p><b>Observational (vicarious) learning:</b> learning by watching others' actions and their consequences: parents, peers, celebrities, influencers, teachers.</p>
+
+<h3>Memory</h3>
+<p>Memory = storage of knowledge (products, shopping trips, experiences). Retrieval = accessing what is stored.</p>
+<div class="tbl"><table>
+<tr><th>Store</th><th>Capacity</th><th>Duration</th><th>Information loss</th></tr>
+<tr><td>Sensory (iconic = sight; echoic, tactile, olfactory, taste)</td><td>Large</td><td>¼–2 seconds</td><td>Lost if not processed</td></tr>
+<tr><td>Short-term / working</td><td>7 ± 2 items (Miller); chunking increases it</td><td>20–30 seconds</td><td>Rehearsal failure</td></tr>
+<tr><td>Long-term</td><td>Unlimited</td><td>Permanent</td><td>Retrieval failure (stored, can't be found)</td></tr>
+</table></div>
+<ul>
+  <li><b>Rehearsal</b> moves info into long-term memory (jingles, repetition). <b>Smell</b> connects directly to the <b>limbic system</b> → strong emotional memories.</li>
+  <li><b>Associative network:</b> LTM is a network of linked nodes; activating one (a brand) spreads to linked concepts.</li>
+  <li><b>"Light" study:</b> "light" is associated with "healthy" in memory. A lighter package (315 g) vs heavier (400 g) of the same product: 64% vs 36% (light favoured), people ate more from the light one (30.4 g vs 21.6 g), and reaction times were faster for the congruent pairing healthy/light (1109 ms) than healthy/heavy (1349 ms) → an implicit association.</li>
+</ul>
+<p><b>Types of long-term memory:</b></p>
+<ul>
+  <li><b>Explicit / declarative</b> (knowing you know): <b>semantic</b> (facts, knowledge of options) and <b>episodic</b> (experienced events: product experiences, nostalgia).</li>
+  <li><b>Implicit:</b> <b>procedural</b> (skills, product usage) and <b>dispositions</b> (conditioned motor/affective responses; most advertising works here).</li>
+</ul>
+<h3>The 7 sins of memory (Schacter)</h3>
+<ul>
+  <li><b>Sins of omission (forgetting):</b> 1 <b>Transience</b> (less accessible over time); 2 <b>Absent-mindedness</b> (shallow processing, forgetting to do things); 3 <b>Blocking</b> (tip of the tongue).</li>
+  <li><b>Sins of commission (distortion):</b> 4 <b>Misattribution</b> (wrong source, e.g. crediting a competitor's ad); 5 <b>Suggestibility</b> (memories created by leading questions); 6 <b>Bias</b> (retrospective distortion from current beliefs).</li>
+  <li>7 <b>Persistence:</b> remembering what you wish to forget (a bad service experience).</li>
+</ul>
+<p class="ex">They are by-products of otherwise useful memory features; marketers must overcome them or can capitalise on them.</p>
+</section>
+
+<section class="s" id="s4">
+<span class="eyebrow">Session 4</span><h2>Motivation</h2>
+<h3>Goals</h3>
+<p>Goals are internal, subjective reference points (not necessarily conscious) around which people regulate behaviour. A goal must be <b>feasible</b> ("can I do it?") and <b>desirable</b> ("do I want to?"). Goals manifest cognitively (looking), affectively (excitement) and behaviourally (running). They are more concrete than needs, short- or long-term, concrete or abstract, and <b>goal progress determines how we feel</b>.</p>
+<p><b>High effort</b> when the goal is important, easy to visualise and progress is evident; low effort when not.</p>
+<div class="key"><b>Goals as reference points:</b> Sally (goal 31) and Trish (goal 39) both do 35 sit-ups. Sally feels good, Trish feels bad. Goals divide outcomes into regions of success and failure, exactly like the reference point in <b>Prospect Theory</b> (Kahneman &amp; Tversky): (1) reference point, (2) loss aversion, (3) diminishing sensitivity.</div>
+<h3>Endowed progress, framing and goal gradient</h3>
+<ul>
+  <li><b>Endowed (artificial) progress effect</b> (Nunes &amp; Drèze, 2006): a 10-stamp car wash card with 2 stamps already given beats an 8-stamp card with none (same 8 purchases needed) → higher completion and <b>faster purchasing ("purchase acceleration")</b> as people near the goal.</li>
+  <li><b>Progress framing:</b> "to date" (accumulated) vs "to go" (remaining).</li>
+  <li><b>Stuck in the middle:</b> early on people use the start as reference point (accumulated progress motivates); near the end they use the end (remaining progress motivates). In the middle they are far from both → motivation dips (proofreading study; studying a book).</li>
+  <li><b>Goal gradient:</b> organisms become more motivated as they approach a goal. Due to <b>diminishing sensitivity</b>: a step far from the goal feels small; the same step close to it feels big. Application: path partitioning in stores (Van den Bergh, Heuvinck et al., 2016).</li>
+  <li>We are <b>loss averse</b>: losses loom larger than equal gains.</li>
+</ul>
+<h3>Motivation, involvement, needs</h3>
+<ul>
+  <li><b>Motivation:</b> an internal state that activates goal-oriented behaviour (physiological drive, social approval).</li>
+  <li><b>Involvement:</b> the motivation to process product-related information.</li>
+  <li><b>Need</b> = discrepancy between <b>ideal state</b> and <b>actual state</b>. Felt more strongly when the ideal is high and the actual is low. Problem recognition = a shift in actual or ideal state (ads often raise the ideal).</li>
+  <li>Why needs matter: deeper processing, better memory, stronger attitudes; people buy to satisfy needs, not because they like product forms.</li>
+  <li>Facts: innate or learned; never fully satisfied; accompanied by affect; activated externally or internally; can <b>conflict</b> (approach–approach, approach–avoidance, avoidance–avoidance). Marketer's job: remove the conflict ("zero calories, same taste", "You're worth it!" to remove dissonance).</li>
+</ul>
+<h3>Need theories</h3>
+<p><b>Maslow (1943):</b> physiological → safety → social (love/belonging) → esteem → self-actualisation. Useful because it suggests benefits per stage. <b>Critiques:</b> top hard to reach; methodological issues (validity, generalisability, replication); needs fit several levels; wrong to assume lower needs must be met first; culturally bound.</p>
+<p><b>McClelland (1961) learned needs:</b> socially learned, <b>no hierarchy</b>, they coexist. <b>Achievement</b> (succeed at hard tasks), <b>Affiliation</b> (belonging, friendship), <b>Power</b> (control people, objects, environment). <b>Chronic</b> (enduring trait) vs <b>temporary</b> (situational, cued).</p>
+<p><b>BCG brand benefit ladder:</b> technical attributes (what we offer: signature roast, bean content, high price) → functional benefits (what it does for you) → emotional benefits (how it makes you feel). Climb the ladder to connect with needs.</p>
+<h3>Self-Determination Theory (Deci &amp; Ryan, 2000) — "why is this desirable?"</h3>
+<ul>
+  <li><b>Intrinsic</b> motivation: doing it for its own sake (challenge, novelty). <b>Extrinsic:</b> doing it to obtain an outcome.</li>
+  <li>Intrinsic/autonomous motivation → more interest, confidence, performance, persistence, creativity, well-being.</li>
+  <li>Three needs sustain intrinsic motivation: <b>Autonomy</b> (self-endorsed actions), <b>Competence</b> (effective, mastering challenges), <b>Relatedness</b> (connected, belonging). Mirrors McClelland's power/achievement/affiliation.</li>
+  <li><b>Crowding-out:</b> adding external incentives to an intrinsically motivated activity lowers perceived autonomy → motivation can fall overall, and is hard to restore.</li>
+  <li>Rewards less likely to undermine intrinsic motivation: <b>verbal praise, unexpected rewards, removing deadlines</b>.</li>
+</ul>
+<h3>Regulatory Focus Theory (Higgins) — "what am I trying to achieve?"</h3>
+<div class="tbl"><table>
+<tr><th></th><th>Promotion focus</th><th>Prevention focus</th></tr>
+<tr><td>Concern</td><td>Advancement, growth, accomplishment</td><td>Protection, safety, responsibility</td></tr>
+<tr><td>Goals are</td><td>Ideals, wants, hopes, desires</td><td>Oughts, duties, obligations</td></tr>
+<tr><td>House example</td><td>Owning a house as an aspiration</td><td>Failing to own a house as a source of shame</td></tr>
+<tr><td>Best means</td><td><b>Eagerness</b>: take chances, don't miss opportunities</td><td><b>Vigilance</b>: carefully avoid mistakes</td></tr>
+</table></div>
+<p>Focus can be chronic or situational; measured (questionnaire) or induced ("hopes and aspirations" vs "duties and obligations" essay). Key = <b>regulatory fit</b>: match the message/means to the focus. Focus-compatible products are evaluated more positively (Werth &amp; Förster, 2006).</p>
+</section>
+
+<section class="s" id="s5">
+<span class="eyebrow">Session 5</span><h2>Attitudes &amp; Persuasion</h2>
+<h3>Attitudes</h3>
+<p>An organisation of <b>evaluative</b> beliefs, feelings and behavioural tendencies toward objects, groups, events or symbols; lasting general evaluations that organise information and guide behaviour. Vary in <b>direction</b> (+/−/neutral), <b>extremity</b>, and <b>certainty / accessibility / importance</b>.</p>
+<p><b>Strong attitudes</b> are persistent over time, resistant to attack and predictive of behaviour.</p>
+<p>Not all beliefs are attitudes: a <b>belief</b> links a brand to an attribute ("Starbucks coffee is strong"), estimates likelihood ("paracetamol won't harm my stomach") or importance ("fuel efficiency matters").</p>
+<h3>Measuring attitudes</h3>
+<ul>
+  <li><b>Explicit</b> (self-report): Likert scales (strongly disagree–agree); semantic differential (unreliable–reliable, boring–exciting). Shaped by social norms, rewards, self-beliefs.</li>
+  <li><b>Implicit:</b> projective techniques; reaction-time measures like the <b>IAT</b> (Implicit Association Test). 7 blocks: practise each category, then combined pairings, then reversed pairings. Faster categorisation = stronger association in memory → a more honest implicit attitude.</li>
+</ul>
+<h3>What makes attitudes positive?</h3>
+<ul>
+  <li><b>Mere exposure effect</b> (Zajonc): repeated exposure increases liking (made-up words "zebulons", "worbus"). Caveat: too much → wear-out.</li>
+  <li>Association with positive stimuli/consequences (classical and operant conditioning).</li>
+  <li>Beliefs and information.</li>
+</ul>
+<h3>Elaboration Likelihood Model (Petty &amp; Cacioppo)</h3>
+<ul>
+  <li><b>Central route:</b> attitude change from careful consideration of the merits of the arguments. Requires <b>high motivation AND high ability</b> to elaborate. Produces strong, lasting attitudes that predict behaviour.</li>
+  <li><b>Peripheral route:</b> change from a simple cue (attractive source, celebrity, music, number of arguments) without scrutinising the information. Low motivation or low ability. Weaker, less stable attitudes.</li>
+  <li>Celebrity vs technical reasons? It depends on involvement: high involvement → arguments; low involvement → cues.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Situation</th><th>Key for marketers</th></tr>
+<tr><td>Low involvement</td><td>Brand salience; make sure the product is available</td></tr>
+<tr><td>High involvement, utilitarian/instrumental</td><td>Product performance; provide information</td></tr>
+<tr><td>High involvement, hedonic/ego-expressive</td><td>Clear, relevant articulation of brand image</td></tr>
+</table></div>
+<h3>Principles of persuasion</h3>
+<p><b>Automaticity principle</b> (cornerstone of influence): consumers often comply mindlessly. The "<b>because</b>" heuristic: giving any reason ("because I have to make copies") is enough to trigger compliance (Langer's copier experiment).</p>
+<p><b>Cialdini's 6 principles:</b></p>
+<ol>
+  <li><b>Consistency / commitment:</b> people want to look consistent; effective commitments are <b>active, public, voluntary</b>. <i>Foot-in-the-door</i>: small request, then larger. <i>Low-ball</i>: get a commitment, then change the deal (car sales).</li>
+  <li><b>Reciprocity:</b> people repay in kind (free samples, cash in the mail). <i>Door-in-the-face</i>: large unreasonable request, then a smaller one seen as a concession.</li>
+  <li><b>Scarcity:</b> less available = more valuable (limited-time sales, "3 seats left", pop-up restaurants).</li>
+  <li><b>Consensus / social proof:</b> follow similar others (bartender seeding the tip jar, "bestseller").</li>
+  <li><b>Liking:</b> similarity (in-group), attractiveness, authenticity, praise.</li>
+  <li><b>Authority:</b> defer to experts; expertise must be visible (diplomas, uniforms).</li>
+</ol>
+<h3>Attitudes and behaviour</h3>
+<p>The link is generally <b>weak</b> (Wicker, 1969, average r = .15). Attitudes predict behaviour better when: the attitude is <b>strong</b> (central route); no overriding situational norms; behaviour is measured multiple times; attitude and behaviour are measured at the <b>same level of specificity</b>.</p>
+<p>Situational influences: inertia and habit, sensory stimulation, rewards/punishments, external constraints. For FMCG: leverage situational forces (discounts, shelf placement, sensory marketing) and improve attitudes (more positive, stronger, more stable).</p>
+<h3>Cognitive dissonance (Festinger)</h3>
+<p>Inconsistency between beliefs, attitudes and behaviours creates unpleasant tension that people are motivated to reduce, by <b>removing dissonant cognitions, adding consonant cognitions, or reducing the importance</b> of the conflict.</p>
+<p>Applications: post-purchase rationalisation; change attitudes by getting people to perform a behaviour (sharing a hashtag, joining a loyalty club); why attitudes resist change; escalation of commitment / <b>sunk cost</b> (gym subscriptions).</p>
+<h3>Extra: AI prediction tools</h3>
+<p>An LLM estimates P(next word | context). Clearer context narrows the probability mass. Use structure/labels, a short example, a specific format, repeat key constraints near the output, ask for "single best option" (narrow) vs "3 alternatives" (wider).</p>
+</section>
+
+<section class="s" id="s6">
+<span class="eyebrow">Session 6</span><h2>Decision-Making</h2>
+<h3>The consumer decision journey</h3>
+<p><b>Need recognition → Information search → Evaluation of alternatives → Choice &amp; purchase → Post-purchase evaluation</b> (Session 8). Key questions: do consumers perceive a need? Are they aware, is it top-of-mind? Do they evaluate it favourably? Do they select it? Are they satisfied afterwards?</p>
+<h3>1. Need recognition</h3>
+<p>Gap between actual and desired state. Leads to action when the gap is <b>substantial and attainable</b>. Marketers find "pain points" and often must articulate problems for consumers.</p>
+<h3>2. Information search</h3>
+<ul>
+  <li><b>Internal</b> (memory, past experiences) vs <b>external</b> (personal and market sources). SEO: 60% of searchers click the top 3 results.</li>
+  <li>Search intensity depends on <b>MAO</b>:
+    <ul>
+      <li><b>Motivation:</b> involvement and perceived risk, perceived costs/benefits, size of consideration set, brand uncertainty, attitude toward search, discrepancy of information.</li>
+      <li><b>Ability:</b> category knowledge, cognitive abilities, demographics (education).</li>
+      <li><b>Opportunity:</b> amount of information, fluent presentation, time available, number of items chosen. Mobile ≈73% of e-commerce traffic, but desktop has a higher spend per visit (more opportunity).</li>
+    </ul></li>
+  <li><b>Selective information use:</b> we seek information consistent with what we know and want → <b>confirmation bias</b>. Wason selection task (rule "if a vowel, then an even number"; cards A, D, 4, 7): you must turn <b>A and 7</b>; most people pick A and 4.</li>
+  <li>We are <b>cognitive misers</b>: conserve attention, confirm beliefs, protect self-image, regulate emotions, reach desired conclusions. Prior brand evaluations bias how new information is learned; problem for comparative ads.</li>
+</ul>
+<h3>3. Evaluation</h3>
+<p>The <b>consideration set</b> comes from the evoked set (memory), external search and point-of-purchase. Inclusion increases with <b>prototypicality, familiarity, goals/usage situations, brand preference, retrieval cues</b>.</p>
+<div class="tbl"><table>
+<tr><th>Context effect</th><th>What you add</th><th>Result</th><th>Example</th></tr>
+<tr><td><b>Decoy / attraction effect / asymmetric dominance</b></td><td>A similar but clearly <b>inferior</b> option at about the same price as the target</td><td>Target looks better by comparison</td><td>The Economist: web $59, print $125, print+web $125. Rome vs Rome-without-coffee vs Paris. Tom / ugly Tom / Jerry.</td></tr>
+<tr><td><b>Compromise effect</b></td><td>A more or less similar/better option at a <b>much higher price</b></td><td>Middle option becomes the "safe" choice</td><td>Adding a premium option makes the mid-priced one sell more</td></tr>
+</table></div>
+<p class="ex">Both rely on <b>relativity</b>: the brain is better at comparing than at judging absolute value.</p>
+<p><b>Singular vs comparative evaluation:</b> judged alone, <b>familiar, easy-to-evaluate</b> attributes drive preference; judged side by side, <b>unfamiliar, hard-to-evaluate</b> attributes gain weight (humidifier spec sheet vs comparing TVs). Attribute weights shift with context.</p>
+<h3>4. Choice and purchase</h3>
+<p>The chosen option isn't always purchased. <b>Reactance</b> (Brehm): when freedom of choice is threatened (impersonal: distance, discontinued line; interpersonal: censorship, hard sell), people push back; the threatened option becomes more desirable, the pushed option less. Like SDT (autonomy threatened), but without extrinsic motivators to compensate.</p>
+<h3>Heuristics and dual processing</h3>
+<p>Heuristics are simple thinking strategies to decide efficiently with limited time and resources, sometimes at a cost to accuracy.</p>
+<ul>
+  <li><b>Recognition</b> (Goldstein &amp; Gigerenzer, 2002): if one option is recognised and the other isn't, infer the recognised one is bigger/more popular/better.</li>
+  <li><b>Representativeness</b> (Kahneman &amp; Tversky, 1972): judge by similarity to the category prototype. "Imogen is vegan and works in private equity" is judged more likely than "works in private equity" → <b>conjunction fallacy</b> (a conjunction can never be more probable). Used by look-alike <b>private labels</b>, <b>country-of-origin</b> effects.</li>
+  <li><b>Availability</b> (Tversky &amp; Kahneman, 1973): what comes to mind easily (recent, accessible, vivid) feels more frequent → overestimating dramatic risks. Anti-smoking ads can backfire: they make smoking mentally available and activate reward areas (plus reactance).</li>
+  <li><b>Anchoring &amp; adjustment</b> (Tversky &amp; Kahneman, 1974): an initial number biases later estimates. Students with high social security digits (80–99) bid $56 on a keyboard vs $16 for low digits (216–346% higher). Works on experts too. Use: reference prices, "was €199".</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>System 1 ("gut", ~95%)</th><th>System 2 ("mind", ~5%)</th></tr>
+<tr><td>Fast, unconscious, associative, automatic, everyday, error-prone</td><td>Slow, conscious, effortful, lazy, complex, more reliable</td></tr>
+</table></div>
+<p class="ex">Nuance from the slides: "System 1 errs, System 2 corrects" is too simple. System 1 is often as good or better; they are processes rather than true systems. Links to ELM (peripheral ≈ System 1, central ≈ System 2).</p>
+</section>
+
+<section class="s" id="s7">
+<span class="eyebrow">Session 7</span><h2>Personality</h2>
+<h3>Segmentation, targeting, positioning</h3>
+<p><b>Segmentation:</b> dividing the mass market into subsets sharing needs, characteristics or behaviours, and targeting one or more with distinct marketing. Goal: <b>homogeneity within</b> segments, <b>heterogeneity across</b> them.</p>
+<div class="tbl"><table>
+<tr><th></th><th>Tumi</th><th>American Tourister</th></tr>
+<tr><td>Product</td><td>High-quality fabrics, understated colours, classic + modern</td><td>Durable functional fabrics, loud colours, fun youthful</td></tr>
+<tr><td>Promotion</td><td>Stylish models</td><td>Young athletes in casual attire</td></tr>
+<tr><td>Price</td><td>Relatively high</td><td>Relatively low</td></tr>
+<tr><td>Place</td><td>Online, own stores, high-end retailers</td><td>Online, budget retailers, outlets</td></tr>
+</table></div>
+<p><b>Pareto (80/20):</b> fewer than 20% of users account for over 80% of sales; for the average packaged-goods brand, 2.5% of customers = 80% of sales. Extreme customers are brand ambassadors.</p>
+<p><b>Segmentation variables</b> (Homburg et al., 2012): socioeconomic (income, education, profession), demographic (age, gender, marital status, residence), <b>psychographic</b> (lifestyle, attitudes, interests), behavioural (price sensitivity, purchase frequency, channel, outlet), benefit (price, quality, image, service). Adidas psychographic segments: Gearhead, Core Letterman, Contemporary Letterman, Aficionado, Popgirl, Value Addict, A-Diva, Fastidious Eclectus.</p>
+<h3>Personality</h3>
+<p>A set of unique psychological characteristics that influence how a consumer responds to the environment: cognitive, affective and behavioural tendencies.</p>
+<p><b>Big Five / OCEAN</b> (McCrae &amp; Costa, 1987):</p>
+<div class="tbl"><table>
+<tr><th>Trait</th><th>Meaning</th><th>Example item</th></tr>
+<tr><td>Openness</td><td>Open to new ways of doing things; imaginative</td><td>"Love to think up new ways of doing things"</td></tr>
+<tr><td>Conscientiousness</td><td>Need for organisation and structure; dutiful</td><td>"Am always prepared"</td></tr>
+<tr><td>Extraversion</td><td>Tolerance of stimulation from people; sociable</td><td>"Talk to a lot of different people at parties"</td></tr>
+<tr><td>Agreeableness</td><td>Degree to which we defer to others; caring</td><td>"Take time out for others"</td></tr>
+<tr><td>Neuroticism (vs emotional stability)</td><td>How well a person copes with stress</td><td>"Get upset easily"</td></tr>
+</table></div>
+<p>Marketing use: <b>matching</b> messages to personality.</p>
+<h3>Extended self and brand personality</h3>
+<ul>
+  <li><b>Extended self</b> (Belk): possessions are an extension of ourselves: body, personal space, goods, home, significant others, mementos, pets.</li>
+  <li>"People don't buy products, they buy better versions of themselves." Focus on the <b>awesome person</b> the customer becomes, not the product.</li>
+  <li><b>Brand personality</b> (Aaker): human characteristics associated with a brand: <b>Sincerity, Excitement, Competence, Sophistication, Ruggedness</b>.</li>
+  <li>Consumers choose brands matching how they see (or want to see) themselves (self-congruity). Park &amp; John (2010): brand personalities can "rub off" on consumers.</li>
+</ul>
+<h3>Customer / user personas</h3>
+<p>Fictional profiles of current or ideal customers from human-centred design. Help managers be customer-centric, understand goals and journeys, support STP. Elements: name, vivid details (photo, quirks), education, lifestyle, values; for the product: motivations (goals, needs), problems (friction, frustrations), information sources, behaviours (frequency, spend), user journey.</p>
+<h3>Does personality predict behaviour?</h3>
+<p>Measure by asking, watching, testing. Limits: <b>impression management</b> (people don't act on natural tendencies) and <b>self-monitoring</b>: high self-monitors adapt behaviour to others' expectations; low self-monitors act on internal beliefs.</p>
+<h3>Attribution theory (forming impressions)</h3>
+<p>How we explain causes of our own and others' behaviour. Dimensions: <b>stability</b> (temporary vs permanent), <b>focus / locus</b> (internal vs external), <b>controllability</b>.</p>
+<p><b>Actor–observer effect / fundamental attribution error:</b> we attribute more stability (personality) to others than to ourselves. For ourselves: good outcomes = my personality, bad = the situation. For others: the opposite.</p>
+</section>
+
+<section class="s" id="s8">
+<span class="eyebrow">Session 8</span><h2>Emotions &amp; Evaluating Decisions</h2>
+<h3>Affect</h3>
+<p>Affect plays a large role in most decisions: moods, basic emotions (fear, anger), complex emotions (regret, pride), primordial feelings (hunger, thirst). <b>Affect heuristic:</b> "How do I feel about it?"</p>
+<p><b>Six basic emotions</b> (cross-culturally universal facial expressions and action tendencies):</p>
+<div class="tbl"><table>
+<tr><th>Emotion</th><th>Action tendency</th><th>Marketing link</th></tr>
+<tr><td>Happiness</td><td>Keep core aspects the same; explore</td><td>Positive mood → greater liking of everything, more impulsive, more generous</td></tr>
+<tr><td>Sadness</td><td>Change circumstances; ruminate</td><td>"Retail therapy"; non-profit appeals</td></tr>
+<tr><td>Fear</td><td>Fight or flight; high activation</td><td>Dread increases risk perception (insurance, security)</td></tr>
+<tr><td>Disgust</td><td>Purge, reject, distance from contamination</td><td><b>Product contagion</b> (Morales &amp; Fitzsimons, 2007): a food touching cat litter/trash bags/diapers is rated less desirable; "magical thinking", law of contagion</td></tr>
+<tr><td>Anger</td><td>Lash out, threaten</td><td>"Spite": long negative online reviews</td></tr>
+<tr><td>Surprise</td><td>Pay attention</td><td>Attention-grabbing ads</td></tr>
+</table></div>
+<ul>
+  <li><b>Complex emotions:</b> self-conscious (guilt, embarrassment, shame, envy, pride) and counterfactual "what if" feelings: <b>regret</b> (upward: it could have been better) and <b>relief</b> (downward: it could have been worse).</li>
+  <li><b>Hot–cold empathy gap</b> (Loewenstein): in a "cold" state we underestimate how much "hot" emotions and arousal will drive our behaviour (and vice versa). Arousal → focus on immediate relief → self-control failure.</li>
+</ul>
+<h3>Post-purchase evaluation</h3>
+<ul>
+  <li><b>Satisfaction / dissatisfaction:</b> positive vs negative evaluation of a decision's outcome; on utilitarian (how well does it work?) and hedonic (how does it make me feel?) dimensions.</li>
+  <li><b>Expectancy disconfirmation:</b> compare performance with expectations (cognition) and expected vs actual feelings (affect). Small gaps → expectations can be self-fulfilling; large gaps → expectations are disconfirmed (positive = delight, negative = dissatisfaction).</li>
+  <li><b>Equity theory</b> (from the workplace, Adams): people want fairness, comparing their <b>input/outcome ratio</b> to a <b>referent other's</b>. Equity ≠ equality; it's subjective. In consumer exchanges fairness perceptions are self-centred: biased toward the buyer's outcomes and the seller's inputs.</li>
+</ul>
+<h3>Why don't we make better decisions?</h3>
+<p><b>Before the decision:</b> poor <b>affective forecasting</b> (predicting how we'll feel):</p>
+<ul>
+  <li><b>Impact bias:</b> overestimating intensity and duration of future feelings, from <b>focalism</b> (neglecting the wider context) and <b>immune neglect</b> (ignoring our own coping/resilience).</li>
+  <li><b>Projection bias:</b> projecting our current emotional/physiological state onto our future self (shopping hungry).</li>
+</ul>
+<p><b>Post-choice valuation:</b></p>
+<ul>
+  <li><b>Reactance:</b> before a choice is enacted, I like something more if it may become unavailable (less if pushed on me).</li>
+  <li><b>Cognitive dissonance:</b> after the choice, I like what I got more and what I didn't get less.</li>
+  <li><b>Self-perception theory</b> (Bem): we infer our attitudes and feelings by observing our own behaviour and its circumstances, especially when internal cues are weak. Related to <b>excitation transfer</b> (misattributing arousal). More parsimonious than dissonance; both usually predict the same thing, but <b>only dissonance predicts a negative arousal state</b>.</li>
+</ul>
+<p><b>After the decision</b>, errors learning about causality:</p>
+<ul>
+  <li><b>Illusory correlation:</b> perceiving a relationship that doesn't exist (stereotypes, heuristics).</li>
+  <li><b>Regression to the mean:</b> when two variables are imperfectly related, extreme values tend to be followed by less extreme ones. Related to placebo effects (a remedy taken at the worst moment seems to "work").</li>
+</ul>
+<div class="key"><b>Review of decision valuations:</b> Attribution (stability, locus, controllability; actor–observer) · Equity (my ratio vs others') · Cognitive dissonance (beliefs follow actions, with tension) · Self-perception (attitudes inferred from actions and physical state).</div>
+</section>
+</div>
+
+<!-- ================= FLASHCARDS ================= -->
+<div id="p-cards" hidden>
+  <div class="controls">
+    <label for="fc-filter" class="tag">Session</label>
+    <select id="fc-filter"></select>
+    <button class="btn" id="fc-shuffle" type="button">Shuffle</button>
+    <span class="count" id="fc-count"></span>
+  </div>
+  <div class="flash" id="fc-card" tabindex="0" role="button" aria-label="Flip card">
+    <span class="tag" id="fc-tag"></span>
+    <div class="q" id="fc-q"></div>
+    <div class="a" id="fc-a" hidden></div>
+    <div class="hint" id="fc-hint">Tap or press Space to reveal</div>
+  </div>
+  <div class="controls" style="margin-top:14px">
+    <button class="btn" id="fc-prev" type="button">← Previous</button>
+    <button class="btn primary" id="fc-next" type="button">Next →</button>
+  </div>
+</div>
+
+<!-- ================= QUIZ ================= -->
+<div id="p-quiz" hidden>
+  <div class="controls">
+    <label for="qz-filter" class="tag">Session</label>
+    <select id="qz-filter"></select>
+    <button class="btn" id="qz-restart" type="button">Restart</button>
+    <span class="count score" id="qz-score"></span>
+  </div>
+  <div class="qcard">
+    <span class="tag" id="qz-tag"></span>
+    <div class="q" id="qz-q"></div>
+    <div class="opts" id="qz-opts"></div>
+    <div class="why" id="qz-why" hidden></div>
+  </div>
+  <div class="controls" style="margin-top:14px">
+    <button class="btn primary" id="qz-next" type="button">Next question →</button>
+  </div>
+</div>
+</main>
+
+<script>
+const S={1:"Intro & branding",2:"Attention & perception",3:"Learning & memory",4:"Motivation",5:"Attitudes & persuasion",6:"Decision-making",7:"Personality",8:"Emotions & evaluation"};
+const CARDS=[
+[1,"Define consumer behaviour (AMA).","How customers, individuals and organisations, satisfy needs and wants by choosing, purchasing, using and disposing of goods, ideas and services."],
+[1,"What is the ABC model?","Affect (feel), Behaviour (do), Cognition (think): the three types of consumer response."],
+[1,"Kiss vs Lindt: what happens when both prices drop by 1¢?","1¢ vs 15¢ → 73% Lindt. FREE vs 14¢ → 69% Kiss. The zero-price effect: 'free' is a special reference point, not just a lower price."],
+[1,"Pepsi Paradox in one sentence.","Blind: Pepsi preferred (51 vs 44%), ventral putamen active. Branded: Coke preferred (65 vs 23%), medial prefrontal cortex active. Brand associations change the taste experience."],
+[1,"Brand vs brand equity vs branding.","Brand = identifier distinguishing a seller. Brand equity = power from goodwill and recognition → higher volume and margins. Branding = giving brand-infused meaning to an offer."],
+[1,"Two ways consumers use brands.","Utilitarian (quality signal, simplifies decisions) and relationship (ego-expressive, personal statement, community, self-enhancement)."],
+[1,"Why can survey answers be inaccurate?","Don't know why they act; sub-conscious processes; post-rationalisation; faulty memory; poor at predicting; social desirability bias; demand characteristics; privacy."],
+[1,"Applied vs basic research.","Applied: relationships between variables in a specific marketing context. Basic: general relationships between variables."],
+[2,"Sensation vs perception.","Sensation: receiving stimulation and encoding it neurologically. Perception: interpreting it by relating it to what's in memory."],
+[2,"The perceptual process.","Exposure (contact) → Attention (focus) → Perception (registration/comprehension)."],
+[2,"Four kinds of stimuli that capture attention.","Personally relevant, pleasant, surprising, easy to process."],
+[2,"Zeigarnik effect.","We pay more attention to and better remember incomplete or interrupted information (teasers, cliffhangers)."],
+[2,"Cocktail party effect.","Personally relevant stimuli (your name) break through attentional filters."],
+[2,"Habituation and how to prevent it.","Familiar, repeated, simple, low-intensity stimuli lose power. Prevent with variations of ads/packaging; novelty releases dopamine (ventral striatum)."],
+[2,"Three inputs that construct perception.","Sensory inputs, context, and prior knowledge/beliefs/motivations."],
+[2,"Elongation bias.","Taller, more elongated containers are perceived to hold more (Ordabayeva & Chandon, 2013)."],
+[2,"Price as an input to perception: 3 routes.","Context (price image of the store), belief (price–quality inference), motivation (I spent a lot so I want to like it / high expectations)."],
+[2,"JND and Weber's Law.","JND: smallest detectable change. Weber: the change needed depends on the initial intensity (ΔI/I = k). Used for shrinkflation, gradual logo changes."],
+[2,"Subliminal vs supraliminal.","Subliminal: below absolute threshold, can't notice it (weak evidence; Vicary faked data). Supraliminal: noticeable if you tried, but effect goes unnoticed (robust: music in wine shops, floor lines)."],
+[2,"Lake Shore Drive example.","Lines painted progressively closer give an illusion of speed → drivers brake → 36% fewer crashes. A supraliminal nudge."],
+[3,"Classical conditioning: UCS, UCR, CS, CR.","UCS (food/music) naturally causes UCR (salivation/mood). Repeatedly pair a neutral stimulus (bell/product) with it → it becomes the CS and triggers the CR."],
+[3,"Gorn (1982) pen study result.","Pen paired with liked music chosen 79%; with disliked music 30%."],
+[3,"Conditions that make conditioning effective.","Right sequence, repetition, immediacy, uniqueness of pairing, strong/familiar UCS, UCS appropriate to the product."],
+[3,"Stimulus generalisation vs discrimination.","Generalisation: similar stimuli evoke the same response (brand extensions, look-alikes, Little Albert). Discrimination: learning to tell the CS apart (differentiation)."],
+[3,"Genericide.","A brand becomes the generic name for the category (Escalator, Aspirin) and loses distinctiveness."],
+[3,"Acquisition, extinction, spontaneous recovery.","Learning; fading of CR when CS appears without UCS; reappearance of an extinguished CR (it was suppressed, not forgotten)."],
+[3,"Classical vs instrumental conditioning.","Classical: associations between stimuli we don't control. Instrumental: we learn from the consequences of our own behaviour."],
+[3,"Negative reinforcement.","Behaviour → a bad outcome is avoided/removed → behaviour INCREASES (e.g. painkiller ends headache)."],
+[3,"Continuous vs partial reinforcement.","Continuous: faster learning, faster extinction. Partial: more feasible, more resistant to extinction, less satiation."],
+[3,"Four reinforcement schedules (coffee).","Fixed-ratio: every 16th free. Variable-ratio: every ??th. Fixed-interval: one free every 30 days. Variable-interval: every ?? days."],
+[3,"Observational learning.","Learning by watching others' actions and consequences (parents, peers, celebrities)."],
+[3,"STM vs LTM.","STM: 7±2 items, 20–30 s, lost by rehearsal failure; chunking helps. LTM: unlimited, permanent, lost by retrieval failure."],
+[3,"Types of long-term memory.","Explicit: semantic (facts) and episodic (events). Implicit: procedural (skills) and dispositions (conditioned responses)."],
+[3,"7 sins of memory.","Omission: transience, absent-mindedness, blocking. Commission: misattribution, suggestibility, bias. Plus persistence."],
+[3,"Why is smell special for memory?","Olfaction links directly to the limbic system → strong emotional memories."],
+[4,"Two conditions for setting a goal.","Feasible (can I?) and desirable (do I want to?)."],
+[4,"Sally vs Trish (both did 35 sit-ups).","Sally (goal 31) feels good, Trish (goal 39) feels bad: goals act as reference points dividing success from failure."],
+[4,"Three principles of Prospect Theory used in the course.","Reference point dependence, loss aversion, diminishing sensitivity."],
+[4,"Endowed progress effect.","Giving artificial progress (2 free stamps on a 10-stamp card) increases completion and speeds up purchases (Nunes & Drèze, 2006)."],
+[4,"Stuck in the middle.","Early: start is the reference point (to-date framing motivates). Late: end is the reference point (to-go framing motivates). Middle: far from both → motivation dips."],
+[4,"Goal gradient.","Motivation increases as people approach the goal, because of diminishing sensitivity far from the reference point."],
+[4,"Motivation vs involvement.","Motivation: internal state that activates goal-oriented behaviour. Involvement: motivation to process product-related information."],
+[4,"Need as discrepancy.","Gap between ideal and actual state; bigger when ideal is high and actual is low."],
+[4,"Three need conflicts.","Approach–approach, approach–avoidance, avoidance–avoidance."],
+[4,"Maslow's levels and two critiques.","Physiological, safety, social, esteem, self-actualisation. Critiques: methodological issues, wrong assumption that lower needs must come first, culturally bound."],
+[4,"McClelland's learned needs.","Achievement, affiliation, power. Learned, no hierarchy, can coexist; chronic or temporary."],
+[4,"BCG brand benefit ladder.","Technical attributes → functional benefits → emotional benefits."],
+[4,"SDT's three needs.","Autonomy, competence, relatedness."],
+[4,"Motivational crowding-out.","Adding external incentives to an intrinsically motivated activity reduces perceived autonomy and can lower motivation overall."],
+[4,"Rewards that don't undermine intrinsic motivation.","Verbal praise, unexpected rewards, removing deadlines."],
+[4,"Promotion vs prevention focus.","Promotion: ideals, growth, gains → eagerness. Prevention: oughts, safety, duties → vigilance. Match message to focus (regulatory fit)."],
+[5,"Definition of an attitude.","A lasting, general, evaluative organisation of beliefs, feelings and behavioural tendencies toward an object."],
+[5,"Three properties of strong attitudes.","Persistent over time, resistant to attack, predictive of behaviour."],
+[5,"Explicit vs implicit attitude measures.","Explicit: Likert, semantic differential. Implicit: projective techniques, IAT (reaction times)."],
+[5,"How does the IAT work?","Categorise stimuli with paired concepts; faster responses for a pairing = stronger association in memory."],
+[5,"Mere exposure effect.","Repeated exposure increases liking (Zajonc), with wear-out at high levels."],
+[5,"ELM: central vs peripheral.","Central: high motivation AND ability, careful argument processing, strong lasting attitude. Peripheral: simple cues (celebrity, attractiveness), weaker attitude."],
+[5,"Automaticity / 'because' heuristic.","People comply mindlessly when given any reason, even an empty one (Langer's copier experiment)."],
+[5,"Cialdini's 6 principles.","Consistency/commitment, reciprocity, scarcity, social proof, liking, authority."],
+[5,"Foot-in-the-door vs door-in-the-face.","FITD: small request then a big one (consistency). DITF: huge request then a smaller one seen as a concession (reciprocity)."],
+[5,"Low-ball technique.","Get a verbal commitment, then change the deal; people stick with it to stay consistent."],
+[5,"Effective commitments are...","Active, public, voluntary."],
+[5,"Attitude–behaviour correlation and when it improves.","Weak (r ≈ .15, Wicker 1969). Better with strong attitudes, no situational norms, repeated measures, same specificity."],
+[5,"Three ways to reduce cognitive dissonance.","Remove dissonant cognitions, add consonant cognitions, reduce importance of the conflict."],
+[6,"Five stages of the decision journey.","Need recognition, information search, evaluation, choice/purchase, post-purchase evaluation."],
+[6,"MAO determinants of search.","Motivation, ability, opportunity."],
+[6,"Wason task: which cards to turn (rule: vowel → even)?","A and 7. Only those can falsify the rule; most people wrongly choose 4 (confirmation bias)."],
+[6,"Sources of the consideration set.","Evoked set (memory), external search, point of purchase."],
+[6,"Decoy (attraction) effect.","Add an inferior option similar to the target at about the same price → target chosen more (asymmetric dominance). Economist subscriptions."],
+[6,"Compromise effect.","Add an expensive extreme option → the middle option looks reasonable and gains share."],
+[6,"Singular vs comparative evaluation.","Alone: familiar, easy attributes dominate. Side by side: hard-to-evaluate attributes gain weight."],
+[6,"Reactance.","When freedom is threatened people resist: threatened options gain appeal, pushed ones lose it (hard sell backfires)."],
+[6,"Four heuristics.","Recognition, representativeness, availability, anchoring & adjustment."],
+[6,"Conjunction fallacy example.","'Imogen is vegan and works in private equity' judged likelier than 'works in private equity': representativeness heuristic."],
+[6,"Anchoring SSN study.","Students with high SSN digits bid $56 vs $16 for low digits on a keyboard (216–346% higher)."],
+[6,"System 1 vs System 2.","S1: fast, automatic, associative, ~95%, error-prone. S2: slow, effortful, lazy, more reliable."],
+[7,"Segmentation goal.","Homogeneity within segments, heterogeneity across segments."],
+[7,"Pareto in packaged goods.","Fewer than 20% of users = 80%+ of sales; 2.5% of customers = 80% of sales for the average packaged-goods brand."],
+[7,"Five segmentation variable families.","Socioeconomic, demographic, psychographic, behavioural, benefit."],
+[7,"OCEAN.","Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism."],
+[7,"Extended self.","Possessions are part of the self: body, space, goods, home, people, mementos, pets."],
+[7,"Aaker's brand personality dimensions.","Sincerity, excitement, competence, sophistication, ruggedness."],
+[7,"High vs low self-monitors.","High: adapt behaviour to others' expectations. Low: act on internal beliefs and attitudes."],
+[7,"Attribution dimensions.","Stability, focus/locus (internal vs external), controllability."],
+[7,"Actor–observer effect.","My successes = my personality, my failures = situation; for others the reverse. Linked to the fundamental attribution error."],
+[8,"Six basic emotions.","Happiness, sadness, fear, disgust, anger, surprise."],
+[8,"Product contagion.","Contact with a 'disgusting' product (cat litter, diapers) makes a normal product less desirable (Morales & Fitzsimons, 2007)."],
+[8,"Regret vs relief.","Counterfactual feelings: regret = upward (could have been better), relief = downward (could have been worse)."],
+[8,"Hot–cold empathy gap.","We underestimate how emotions/arousal will influence our thoughts and behaviour."],
+[8,"Expectancy disconfirmation.","Satisfaction depends on performance vs expectations (and expected vs actual feelings)."],
+[8,"Equity theory.","Satisfaction depends on comparing my input/outcome ratio to a referent other's; fairness is subjective and self-centred."],
+[8,"Impact bias.","Overestimating intensity and duration of future feelings, via focalism and immune neglect."],
+[8,"Projection bias.","Projecting current state onto the future self (shopping when hungry)."],
+[8,"Self-perception vs cognitive dissonance.","Self-perception (Bem): infer attitudes from own behaviour. Same predictions mostly, but only dissonance predicts negative arousal."],
+[8,"Regression to the mean.","Extreme values tend to be followed by less extreme ones when variables are imperfectly related; underlies placebo-like effects."],
+[8,"Illusory correlation.","Perceiving a relationship that doesn't exist (stereotypes)."]
+];
+const QUIZ=[
+[1,"In the Kiss vs Lindt experiment, what explains the shift when both prices drop by 1¢?",["Weber's law","The zero-price effect","Stimulus generalisation","The compromise effect"],1,"Making one option FREE creates a special reference point; the price gap is unchanged but preferences flip."],
+[1,"In the blind Pepsi/Coke test, which brain area was most active?",["Medial prefrontal cortex","Ventral putamen","Limbic system","Ventral striatum"],1,"Blind tasting = ventral putamen (flavour). Branded tasting activated the medial prefrontal cortex."],
+[1,"A respondent says they 'always help the poor' but don't. This is mainly:",["Demand characteristics","Social desirability bias","Blocking","Availability heuristic"],1,"Answering in the socially approved way."],
+[1,"Which is NOT one of the four CB domains in the course?",["Ideas","Experiences","Services","Channels"],3,"Domains: products, services, ideas, experiences."],
+[2,"A brand reduces a chocolate bar from 200 g to 190 g hoping no one notices. Which concept?",["Zeigarnik effect","Just noticeable difference / Weber's law","Habituation","Elongation bias"],1,"Keep the change below the JND (shrinkflation)."],
+[2,"French music in a wine shop increasing French wine sales is an example of:",["Subliminal advertising","Supraliminal influence","Classical conditioning only","Habituation"],1,"Music is perceivable but its effect goes unnoticed: supraliminal."],
+[2,"A teaser ad that stops mid-story increases attention and recall because of:",["The cocktail party effect","The Zeigarnik effect","Mere exposure","Weber's law"],1,"Incomplete information is attended to and remembered better."],
+[2,"Expensive wine tasting better is explained by:",["Sensation only","Perception shaped by context and prior beliefs (price–quality inference)","Stimulus discrimination","Loss aversion"],1,"Perception is constructed from inputs, context and beliefs."],
+[2,"Which is FALSE about subliminal advertising?",["It is below the absolute threshold","Vicary admitted faking his data","It has robust effects on real-world purchases","Some priming appears in lab studies"],2,"Robust real-world effects are found for supraliminal, not subliminal, stimuli."],
+[3,"In Gorn's pen study, the music is the:",["Conditioned stimulus","Unconditioned stimulus","Conditioned response","Reinforcer"],1,"Music (UCS) naturally produces a mood (UCR); the pen becomes the CS."],
+[3,"A store-brand shampoo copies the packaging of a market leader. It relies on:",["Stimulus discrimination","Stimulus generalisation","Extinction","Negative reinforcement"],1,"Similar stimuli evoke a similar response."],
+[3,"Taking a painkiller removes a headache, so you buy it again. This is:",["Positive reinforcement","Negative reinforcement","Positive punishment","Negative punishment"],1,"An unpleasant state is removed → behaviour increases."],
+[3,"'One free coffee every ?? days' is which schedule?",["Fixed-ratio","Variable-ratio","Fixed-interval","Variable-interval"],3,"Time-based and unpredictable."],
+[3,"Which schedule makes behaviour most resistant to extinction?",["Continuous","Fixed-interval","Variable-ratio (partial)","Fixed-ratio"],2,"Partial, unpredictable reinforcement (like gambling) resists extinction most."],
+[3,"Remembering a slogan but crediting it to the wrong brand is:",["Blocking","Misattribution","Transience","Persistence"],1,"A sin of commission: wrong source."],
+[3,"Short-term memory holds about:",["3 ± 1 items for 2 s","7 ± 2 items for 20–30 s","Unlimited items permanently","12 items for 1 min"],1,"Miller's magic number; chunking increases capacity."],
+[3,"Knowing how to use your smartphone is which memory?",["Episodic","Semantic","Procedural","Sensory"],2,"Skills = procedural (implicit)."],
+[4,"A car wash card: 10 stamps with 2 pre-filled outperforms an 8-stamp card. This is the:",["Compromise effect","Endowed progress effect","Decoy effect","Mere exposure effect"],1,"Nunes & Drèze (2006): artificial progress increases effort and speed."],
+[4,"Near the end of a loyalty programme, which message motivates most?",["'You've collected 8 stamps'","'Only 2 stamps to go'","'Thanks for joining'","No message"],1,"Near the end the reference point is the goal → 'to go' framing works best."],
+[4,"According to SDT, which reward is LEAST likely to crowd out intrinsic motivation?",["A cash bonus announced in advance","A strict deadline","Unexpected verbal praise","A fine for not doing it"],2,"Verbal praise and unexpected rewards preserve autonomy."],
+[4,"Which is NOT one of McClelland's needs?",["Achievement","Affiliation","Power","Safety"],3,"Safety is Maslow."],
+[4,"For a prevention-focused consumer, the best ad for a car emphasises:",["Thrill and new possibilities","Safety and avoiding mistakes","Status and luxury","Fun with friends"],1,"Prevention = vigilance, security, oughts (regulatory fit)."],
+[4,"A key difference between Maslow and McClelland:",["McClelland's needs are hierarchical","McClelland's needs are learned and coexist without hierarchy","Maslow's needs are all learned","They are identical"],1,"McClelland: socially learned, no hierarchy, coexistence."],
+[5,"In the ELM, the central route requires:",["High motivation OR ability","High motivation AND high ability","Low involvement","An attractive source"],1,"Both motivation and ability to elaborate."],
+[5,"A celebrity endorsement for chewing gum works mostly via:",["Central route","Peripheral route","Cognitive dissonance","Equity theory"],1,"Low involvement → peripheral cue."],
+[5,"Asking for a huge donation, then a smaller one after refusal, is:",["Foot-in-the-door","Door-in-the-face","Low-ball","Social proof"],1,"The smaller request feels like a concession → reciprocity."],
+[5,"'Only 2 rooms left at this price!' uses:",["Authority","Scarcity","Liking","Consistency"],1,"Less availability → more value."],
+[5,"Which does NOT make an attitude predict behaviour better?",["Strong attitude","Same level of specificity","Strong situational norms","Behaviour measured multiple times"],2,"Overriding situational norms weaken the link."],
+[5,"After buying an expensive gym membership you never use, you keep paying and say it's 'worth it'. Best theory:",["Mere exposure","Cognitive dissonance / sunk cost","Weber's law","Recognition heuristic"],1,"Reducing dissonance between behaviour and beliefs."],
+[5,"Faster reaction times when pairing 'brand X' with 'good' indicate:",["An explicit attitude","A strong implicit association (IAT)","A semantic differential","Reactance"],1,"IAT logic: faster pairing = stronger association."],
+[6,"The Economist offers web $59, print $125, print+web $125. The print-only option is a:",["Compromise option","Decoy (asymmetric dominance)","Anchor only","Loss leader"],1,"Inferior to print+web at the same price → makes print+web look great."],
+[6,"In the Wason task (rule: vowel → even number), which cards must you turn: A, D, 4, 7?",["A and 4","A and 7","D and 4","All four"],1,"Only A and 7 can falsify the rule."],
+[6,"Judging that a recognised brand must be better is the:",["Availability heuristic","Recognition heuristic","Anchoring heuristic","Representativeness heuristic"],1,"Goldstein & Gigerenzer (2002)."],
+[6,"A private label copying a leader's look to seem equally good exploits:",["Availability","Representativeness","Anchoring","Reactance"],1,"Similarity to the category prototype drives judgement."],
+[6,"Showing a 'was €299' price next to €199 uses:",["Anchoring & adjustment","Recognition","Mere exposure","Zeigarnik"],0,"The initial number anchors value judgement."],
+[6,"A pushy salesperson makes a customer like the product less. This is:",["Confirmation bias","Reactance","Compromise effect","Self-perception"],1,"Threatened freedom → push back against the pushed option."],
+[6,"When products are compared side by side, which attributes gain weight?",["Familiar, easy-to-evaluate ones","Unfamiliar, hard-to-evaluate ones","Only price","Only brand"],1,"Comparative evaluation makes hard-to-evaluate attributes evaluable."],
+[6,"Which factor is part of ABILITY to search (MAO)?",["Time availability","Perceived risk","Category knowledge","Size of consideration set"],2,"Ability: knowledge, cognitive abilities, demographics. Time = opportunity; risk = motivation."],
+[7,"Good segmentation means:",["Heterogeneity within, homogeneity across","Homogeneity within, heterogeneity across","Equal segment sizes","One segment only"],1,"Similar inside a segment, different between segments."],
+[7,"'Am always prepared' measures:",["Openness","Conscientiousness","Agreeableness","Extraversion"],1,"Organisation and structure."],
+[7,"Which is NOT an Aaker brand personality dimension?",["Ruggedness","Sophistication","Neuroticism","Sincerity"],2,"Neuroticism is a Big Five human trait."],
+[7,"A consumer blames bad weather for their own poor run, but calls another runner lazy. This is:",["Self-monitoring","Actor–observer effect","Equity theory","Mere exposure"],1,"Situation for self, disposition for others."],
+[7,"A high self-monitor is someone who:",["Acts on internal beliefs","Adapts behaviour to others' expectations","Scores high on neuroticism","Never buys brands"],1,"Uses situational cues to guide behaviour."],
+[8,"Which emotion's action tendency is 'purge/reject'?",["Anger","Fear","Disgust","Sadness"],2,"Disgust → distance from contamination (product contagion)."],
+[8,"Thinking 'it could have been worse' produces:",["Regret","Relief","Guilt","Envy"],1,"Downward counterfactual = relief."],
+[8,"Satisfaction depending on comparing my input/outcome ratio with another customer's is:",["Expectancy disconfirmation","Equity theory","Attribution theory","Self-perception theory"],1,"Adams' equity theory."],
+[8,"Doing grocery shopping when hungry and overbuying illustrates:",["Impact bias","Projection bias / hot–cold empathy gap","Regression to the mean","Illusory correlation"],1,"Projecting the current physiological state onto future needs."],
+[8,"Which theory predicts a negative arousal state after inconsistent behaviour?",["Self-perception theory","Cognitive dissonance theory","Equity theory","Both equally"],1,"Only dissonance predicts unpleasant arousal."],
+[8,"Overestimating how happy a new car will make you, and for how long, is:",["Impact bias","Anchoring","Confirmation bias","Stimulus generalisation"],0,"Impact bias via focalism and immune neglect."],
+[8,"A remedy taken at the worst point of a cold seems to work. A likely explanation:",["Regression to the mean","Mere exposure","Weber's law","Reciprocity"],0,"Extreme states tend to move back toward average on their own."]
+];
+
+/* tabs */
+const tabs=document.querySelectorAll('nav.tabs button');
+function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['notes','cards','quiz'].forEach(p=>document.getElementById('p-'+p).hidden=p!==t);window.scrollTo(0,0)}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+
+function fillFilter(sel){sel.innerHTML='<option value="0">All sessions</option>'+Object.entries(S).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join('')}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* flashcards */
+const fcSel=document.getElementById('fc-filter');fillFilter(fcSel);
+let fc=[],fi=0;
+function fcLoad(sh){const s=+fcSel.value;fc=CARDS.filter(c=>!s||c[0]===s);if(sh)shuffle(fc);fi=0;fcRender()}
+function fcRender(){const c=fc[fi];document.getElementById('fc-tag').textContent='Session '+c[0]+' · '+S[c[0]];document.getElementById('fc-q').textContent=c[1];const a=document.getElementById('fc-a');a.textContent=c[2];a.hidden=true;document.getElementById('fc-hint').hidden=false;document.getElementById('fc-count').textContent=(fi+1)+' / '+fc.length}
+function flip(){const a=document.getElementById('fc-a');a.hidden=!a.hidden;document.getElementById('fc-hint').hidden=!a.hidden}
+const card=document.getElementById('fc-card');
+card.addEventListener('click',flip);
+card.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
+document.getElementById('fc-next').onclick=()=>{fi=(fi+1)%fc.length;fcRender()};
+document.getElementById('fc-prev').onclick=()=>{fi=(fi-1+fc.length)%fc.length;fcRender()};
+document.getElementById('fc-shuffle').onclick=()=>fcLoad(true);
+fcSel.onchange=()=>fcLoad(false);
+fcLoad(false);
+
+/* quiz */
+const qzSel=document.getElementById('qz-filter');fillFilter(qzSel);
+let qz=[],qi=0,score=0,answered=0;
+function qzLoad(){const s=+qzSel.value;qz=shuffle(QUIZ.filter(q=>!s||q[0]===s));qi=0;score=0;answered=0;qzRender()}
+function qzRender(){
+  const sc=document.getElementById('qz-score');sc.textContent=`Score ${score} / ${answered} · Q ${Math.min(qi+1,qz.length)} of ${qz.length}`;
+  const why=document.getElementById('qz-why');why.hidden=true;
+  const opts=document.getElementById('qz-opts');opts.innerHTML='';
+  if(qi>=qz.length){document.getElementById('qz-tag').textContent='Done';document.getElementById('qz-q').textContent=`Finished: ${score} / ${qz.length} correct (${Math.round(score/qz.length*100)}%). Press Restart for a new shuffle.`;return}
+  const q=qz[qi];document.getElementById('qz-tag').textContent='Session '+q[0]+' · '+S[q[0]];document.getElementById('qz-q').textContent=q[1];
+  q[2].forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.onclick=()=>{
+    answered++;if(i===q[3])score++;
+    [...opts.children].forEach((x,j)=>{x.disabled=true;if(j===q[3])x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+    why.textContent=(i===q[3]?'Correct. ':'Not quite. ')+q[4];why.hidden=false;
+    sc.textContent=`Score ${score} / ${answered} · Q ${qi+1} of ${qz.length}`};opts.appendChild(b)});
+}
+document.getElementById('qz-next').onclick=()=>{if(qi<qz.length){qi++;qzRender()}};
+document.getElementById('qz-restart').onclick=qzLoad;
+qzSel.onchange=qzLoad;
+qzLoad();
+</script>
