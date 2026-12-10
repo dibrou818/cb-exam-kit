@@ -173,6 +173,25 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--fg);padding:8px 
 .ov p{margin:4px 0 0 calc(1.6em + 10px)}
 .ov .ov-1{color:var(--fg)}
 .ov .ov-2{color:var(--text);font-size:.95rem}
+.vid-all{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:8px 0 8px}
+.vid-auto{font-size:.9rem;color:var(--muted);display:flex;gap:8px;align-items:center;cursor:pointer}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.vcard{display:flex;flex-direction:column;gap:8px;text-align:left;background:none;border:0;padding:0;font:inherit;color:var(--fg);cursor:pointer}
+.vthumb{position:relative;aspect-ratio:16/9;background:#f7f6f2;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.vthumb b{color:#141414;font-size:.9rem;line-height:1.2;letter-spacing:-.01em}
+.vthumb i{position:absolute;left:12px;right:12px;bottom:0;height:3px;background:#2f54eb;border-radius:2px}
+.vthumb .vn{position:absolute;top:8px;right:10px;font-size:.7rem;color:#8a8a85;font-weight:600}
+.vthumb .vp{position:absolute;bottom:10px;right:10px;width:28px;height:28px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font-size:.7rem;opacity:.85}
+.vcard:hover .vp{opacity:1;transform:scale(1.08)}
+.vcard small{color:var(--muted);font-size:.78rem}
+#vid-modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:16px}
+#vid-modal[hidden]{display:none}
+.vm-box{width:min(1200px,100%);}
+.vm-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#f5f5f7;margin-bottom:10px;font-weight:600}
+.vm-btns{display:flex;gap:6px;flex-shrink:0}
+.vm-b{font:500 .85rem var(--f);background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;padding:8px 14px;cursor:pointer}
+.vm-b:hover{background:rgba(255,255,255,.26)}
+#vid-player{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block}
 @media (max-width:560px){
   .steps li{grid-template-columns:1fr;gap:6px}
   .guide,.chk-wrap{padding:20px 18px}
@@ -204,6 +223,7 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--fg);padding:8px 
 
 <nav class="tabs"><div class="wrap" style="gap:10px;align-items:center"><div class="seg" role="tablist">
   <button role="tab" aria-selected="true" data-tab="all" id="t-all">All theories</button>
+  <button role="tab" aria-selected="false" data-tab="videos" id="t-videos">Videos</button>
   <button role="tab" aria-selected="false" data-tab="notes" id="t-notes">Notes</button>
   <button role="tab" aria-selected="false" data-tab="theories" id="t-theories">Theories</button>
   <button role="tab" aria-selected="false" data-tab="cases" id="t-cases">Cases</button>
@@ -224,6 +244,28 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--fg);padding:8px 
   <h2>All theories</h2>
   <p class="lead">Name, the idea in one line, then a sentence on how it works. Click a name to open the full card.</p>
   <div id="all-list"></div>
+</div>
+
+<!-- ================= VIDEOS ================= -->
+<div id="p-videos" hidden>
+  <span class="eyebrow">Watch and listen</span>
+  <h2>Videos</h2>
+  <p class="lead">One short narrated video per theory, with the key words on screen. Turn the sound on. Tap a video to open the player, then use full screen.</p>
+  <div class="vid-all">
+    <button type="button" class="btn primary" id="vid-full">&#9654;&ensp;Watch all 60 (16 min)</button>
+    <label class="vid-auto"><input type="checkbox" id="vid-next" checked> Play the next theory automatically</label>
+  </div>
+  <div id="vid-list"></div>
+</div>
+<div id="vid-modal" hidden role="dialog" aria-modal="true" aria-labelledby="vid-title">
+  <div class="vm-box">
+    <div class="vm-bar"><span id="vid-title"></span><span class="vm-btns">
+      <button type="button" class="vm-b" id="vid-prev" aria-label="Previous theory">&#8592;</button>
+      <button type="button" class="vm-b" id="vid-nx" aria-label="Next theory">&#8594;</button>
+      <button type="button" class="vm-b" id="vid-fs">Full screen</button>
+      <button type="button" class="vm-b" id="vid-close" aria-label="Close">&#10005;</button></span></div>
+    <video id="vid-player" controls playsinline preload="auto"></video>
+  </div>
 </div>
 
 <div id="p-notes" hidden>
@@ -987,7 +1029,7 @@ const QUIZ=[
 
 /* tabs */
 const tabs=document.querySelectorAll('nav.tabs .seg button');
-function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['all','notes','theories','cases','pairs','drill','last','prof','cards','quiz'].forEach(p=>document.getElementById('p-'+p).hidden=p!==t);window.scrollTo(0,0)}
+function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['all','videos','notes','theories','cases','pairs','drill','last','prof','cards','quiz'].forEach(p=>document.getElementById('p-'+p).hidden=p!==t);window.scrollTo(0,0)}
 tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);b.scrollIntoView({inline:'nearest',block:'nearest'})}));
 
 function fillFilter(sel){sel.innerHTML='<option value="0">All sessions</option>'+Object.entries(S).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join('')}
@@ -1090,6 +1132,30 @@ function chkRender(id,compact){
 document.querySelectorAll('[data-th]').forEach(b=>b.addEventListener('click',()=>goTheory(+b.dataset.th)));
 const EXTRA=["Feelings (Affect), actions (Behaviour) and thoughts (Cognition) must each be checked, because someone can love a brand without buying it.", "Social desirability, poor memory and post-rationalisation bias answers, so researchers also watch behaviour and run experiments.", "In the Pepsi Paradox most people prefer Pepsi blind, but Coke once they see the logo: brand memories change the taste itself.", "Attention is limited and selective, but things that are personally relevant, new or intense break through the filter.", "An open loop creates tension the mind wants to close, which is why cliffhangers and unfinished progress bars work.", "Repeated, simple stimuli get tuned out, so ads and shelves need regular novelty to be noticed again.", "The brain builds perception from the senses plus context and beliefs: the same wine tastes better when people think it costs more.", "Weber's law: the change needed is proportional to the starting level, so brands raise prices or shrink packs just below the threshold.", "Subliminal messages (Vicary) were a fake; supraliminal cues like music or scent are perceivable but still work without our awareness.", "Pairing the brand again and again with pleasant music, people or moods transfers that good feeling to the brand (Pavlov).", "This is why look-alike packaging and brand extensions borrow the leader's good image.", "If the brand name becomes the everyday word for the product (Post-it, Band-Aid, Velcro), it loses its distinct meaning and legal protection.", "Positive reinforcement adds a reward, negative reinforcement removes something bad; both increase the behaviour (loyalty points, free delivery).", "Continuous rewards teach fast but fade fast; partial, variable rewards (like a lottery or random gifts) resist extinction.", "Ads show a model being rewarded for using the product, so viewers learn without trying it themselves (Bandura).", "Repetition and chunking help info reach long-term memory, where it is stored as a network of linked brand associations.", "Explicit memory covers facts (semantic) and lived events (episodic); implicit memory covers skills and conditioned feelings.", "Transience, absent-mindedness, blocking, misattribution, suggestibility, bias and persistence explain why consumers misremember ads and experiences.", "Framing an offer as avoiding a loss ('don't lose €50') motivates more than an equal gain; goals act as reference points.", "A 10-stamp card with 2 free stamps gets completed more often than an 8-stamp card with none (Nunes & Drèze).", "Early on, show 'done so far'; near the end, show 'only X to go', and keep the middle short to avoid the slump.", "Coffee-card customers buy faster as they near the free coffee, and fewer floor markers make shoppers walk faster.", "A need appears when the ideal rises or the actual state drops; needs can conflict (approach–approach, approach–avoidance, avoidance–avoidance).", "Physiological, safety, social, esteem, self-actualisation; useful for ads, but criticised because real needs don't follow a strict order.", "Unlike Maslow there is no hierarchy: these needs coexist and can be a lasting trait or triggered by the situation.", "Ladder up from technical attributes to functional benefits to emotional benefits, and communicate the top rungs.", "Autonomy, competence and relatedness fuel intrinsic motivation; adding money or fines can replace it (the daycare fine increased late pickups).", "Promotion-focused people seek gains and growth, prevention-focused ones seek safety; a message that fits their focus persuades more (Higgins).", "Strong attitudes last and predict behaviour; they are measured explicitly with scales or implicitly with reaction-time tests (IAT).", "Seeing a neutral logo or ad repeatedly makes it more liked (Zajonc), until too much repetition causes wear-out.", "With high motivation and ability, argument quality persuades (central route, lasting); otherwise cues like celebrities or music do (peripheral route).", "Commitment, reciprocity, scarcity, social proof, authority and liking trigger near-automatic compliance, even a weak 'because' works (Langer's copier study).", "Attitudes predict behaviour only weakly; prediction improves when the attitude is strong, specific, and not blocked by social norms or situation.", "After a costly purchase people praise what they chose and dismiss the alternatives to reduce the tension (Festinger).", "Search depends on Motivation (involvement, risk), Ability (knowledge) and Opportunity (time); people with moderate knowledge search the most.", "Consumers notice reviews that support the brand they already prefer and dismiss the rest; we are cognitive misers.", "A brand must first get into the small evoked set; being typical, familiar and visible at the point of purchase helps.", "A decoy that is worse than the target on every point but not worse than the competitor makes the target look dominant (asymmetric dominance).", "Faced with small, medium and large, people pick the middle option because it feels safe and reasonable.", "Alone, easy-to-judge attributes like price or a familiar label decide; side by side, hard-to-judge attributes like specs suddenly matter.", "Hard sell, bans or 'you must' messages threaten freedom, so people resist and the forbidden option becomes more attractive (Brehm).", "System 1 is fast and intuitive and drives most choices; System 2 is slow and logical but lazy, used for important decisions.", "A known brand name is enough to win the choice, which is why awareness campaigns matter.", "People ignore base rates and fall for the conjunction fallacy: they judge by stereotype, not by statistics (Kahneman & Tversky).", "Vivid, recent or emotional examples feel more common: a plane crash in the news makes flying seem more dangerous.", "A high 'was' price or the most expensive item shown first makes the next prices feel cheap, because we adjust too little.", "These traits (OCEAN) are stable but predict specific purchases only weakly; they help with targeting and brand fit.", "Cars, clothes, home and even pets express who we are, so losing them feels like losing part of oneself (Belk).", "Aaker's five dimensions: sincerity, excitement, competence, sophistication, ruggedness; consumers choose brands that match their actual or ideal self.", "High self-monitors buy for image and social cues; low self-monitors buy what fits their own beliefs and product quality.", "People judge causes by stability, locus and controllability; after a failure, a brand should present the cause as external, one-off and fixed.", "'How do I feel about it?' replaces analysis; each emotion has an action tendency: happiness → explore and spend, sadness → change things, fear → fight or flight, disgust → reject, anger → lash out.", "People reject products that touched something disgusting, even through packaging (Morales & Fitzsimons), so placement matters.", "Regret comes from imagining a better outcome, relief from imagining a worse one; brands can soften regret with guarantees and easy returns.", "Shopping hungry or excited leads to impulse buys we didn't plan, because in a cold state we cannot imagine the hot one.", "Satisfaction = performance compared with expectations: over-promising creates disappointment even if the product is good.", "Customers compare their outcome/input ratio with others (Adams): a better deal for new clients makes loyal ones feel cheated.", "Impact bias: we overestimate how strong and long a feeling will be; projection bias: we assume our future tastes will match today's.", "We infer attitudes from our own behaviour (Bem): someone who often uses a brand concludes 'I must like it', without needing any tension.", "Illusory correlation links things that aren't related; regression to the mean makes a fix after an extreme bad result look effective."];
 (function(){let h='',last=0;TH.forEach((t,i)=>{if(t[0]!==last){last=t[0];h+='<h3 class="ov-s">Session '+t[0]+' · '+S[t[0]]+'</h3>'}h+='<div class="ov"><button type="button" class="ov-h" data-go="'+(i+1)+'"><span class="th-n">'+(i+1)+'</span>'+t[1]+'</button><p class="ov-1">'+PLAIN[i]+'</p><p class="ov-2">'+EXTRA[i]+'</p></div>'});const L=document.getElementById('all-list');L.innerHTML=h;L.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goTheory(+b.dataset.go)})})();
+const VDUR=[19.0, 17.1, 16.1, 16.4, 12.5, 13.9, 17.4, 16.8, 20.4, 14.1, 10.9, 19.3, 15.7, 18.6, 13.4, 19.8, 17.4, 19.2, 17.1, 12.6, 16.1, 12.5, 19.8, 16.2, 15.0, 14.7, 21.0, 16.6, 20.6, 12.1, 19.0, 19.7, 16.0, 14.6, 20.8, 12.7, 13.0, 16.1, 13.2, 17.9, 13.4, 17.8, 11.8, 14.2, 14.0, 14.1, 18.0, 12.1, 18.7, 14.3, 20.2, 24.1, 15.9, 16.0, 15.7, 15.2, 13.8, 19.4, 13.4, 16.2];
+(function(){
+  const base=(location.protocol==='file:'||/github\.io$/.test(location.hostname))?'videos/':'https://dibrou818.github.io/cb-exam-kit/videos/';
+  const fmt=x=>Math.floor(x/60)+':'+String(Math.round(x%60)).padStart(2,'0');
+  let h='',last=0;
+  TH.forEach((t,i)=>{if(t[0]!==last){if(last)h+='</div>';last=t[0];h+='<h3 class="ov-s">Session '+t[0]+' · '+S[t[0]]+'</h3><div class="vid-grid">'}
+    h+='<button type="button" class="vcard" data-v="'+(i+1)+'"><span class="vthumb"><span class="vn">'+String(i+1).padStart(2,'0')+'</span><b>'+t[1]+'</b><span class="vp">&#9654;</span><i style="width:0"></i></span><small>'+fmt(VDUR[i])+'</small></button>'});
+  h+='</div>';
+  const L=document.getElementById('vid-list');L.innerHTML=h;
+  const M=document.getElementById('vid-modal'),V=document.getElementById('vid-player'),TT=document.getElementById('vid-title'),NX=document.getElementById('vid-next');
+  let cur=0;
+  function open(n){cur=n;V.src=base+(n?String(n).padStart(2,'0'):'all')+'.mp4';TT.textContent=n?(n+'. '+TH[n-1][1]):'All 60 theories';
+    document.getElementById('vid-prev').hidden=document.getElementById('vid-nx').hidden=!n;M.hidden=false;document.body.style.overflow='hidden';V.play().catch(()=>{})}
+  function close(){V.pause();M.hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen()}
+  L.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)open(+b.dataset.v)});
+  document.getElementById('vid-full').onclick=()=>open(0);
+  document.getElementById('vid-close').onclick=close;
+  document.getElementById('vid-prev').onclick=()=>open(cur>1?cur-1:60);
+  document.getElementById('vid-nx').onclick=()=>open(cur<60?cur+1:1);
+  document.getElementById('vid-fs').onclick=()=>{const f=V.requestFullscreen||V.webkitRequestFullscreen||V.webkitEnterFullscreen;if(f)f.call(V)};
+  V.addEventListener('ended',()=>{if(cur&&cur<60&&NX.checked)open(cur+1)});
+  M.addEventListener('click',e=>{if(e.target===M)close()});
+  document.addEventListener('keydown',e=>{if(M.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&cur)open(cur<60?cur+1:1);if(e.key==='ArrowLeft'&&cur)open(cur>1?cur-1:60)});
+})();
 chkRender('chk-notes');chkRender('chk-cases');chkRender('chk-last',true);
 document.querySelectorAll('[data-diag]').forEach(d=>d.replaceWith(diagFig(d.dataset.diag)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.go);document.getElementById('t-'+b.dataset.go).scrollIntoView({inline:'nearest',block:'nearest'})}));
