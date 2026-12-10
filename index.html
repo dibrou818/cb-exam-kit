@@ -287,7 +287,7 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--fg);padding:8px 
 <div id="p-tiktok" hidden>
   <span class="eyebrow">5 théories en format TikTok · en français</span>
   <h2>TikTok</h2>
-  <p class="lead">Les 5 théories les plus « virales » du cours, expliquées en vidéo verticale d'environ 1 min 20 : un hook, des exemples de la vraie vie, des sous-titres et du motion design. Mets le son.</p>
+  <p class="lead">Les 5 théories les plus « virales » du cours, expliquées en vidéo verticale d'environ 1 min 15 : un hook, des exemples de la vraie vie, des sous-titres et du motion design. Mets le son.</p>
   <div class="tk-grid" id="tk-list"></div>
 </div>
 <div id="tk-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tk-title">
@@ -1189,7 +1189,7 @@ const VDUR=[19.0, 17.1, 16.1, 16.4, 12.5, 13.9, 17.4, 16.8, 20.4, 14.1, 10.9, 19
   M.addEventListener('click',e=>{if(e.target===M)close()});
   document.addEventListener('keydown',e=>{if(M.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&cur)open(cur<60?cur+1:1);if(e.key==='ArrowLeft'&&cur)open(cur>1?cur-1:60)});
 })();
-const TK=[{"id": "zeigarnik", "n": 5, "title": "L'effet Zeigarnik", "hook": "Le défi", "say": "Je te parie que tu vas regarder cette vidéo jusqu'au bout. Et ce n'est pas un hasard : c'est un bug de ton cerveau."}, {"id": "leurre", "n": 38, "title": "L'effet de leurre", "hook": "L'accusation", "say": "Le cinéma t'arnaque avec le pop-corn. Et en plus, tu repars content."}, {"id": "ancrage", "n": 46, "title": "L'effet d'ancrage", "hook": "Le mythe", "say": "Ce prix barré ? Souvent, personne ne l'a jamais payé. Et pourtant, il marche sur toi à tous les coups."}, {"id": "pepsi", "n": 3, "title": "Le Pepsi Paradox", "hook": "Le choc scientifique", "say": "Ton cerveau te ment sur le goût du Coca. Et des scientifiques l'ont prouvé, avec un scanner."}, {"id": "fidelite", "n": 20, "title": "L'effet de progression dotée", "hook": "Le quiz", "say": "Question rapide : quelle carte de fidélité tu vas finir le plus vite ? La A, ou la B ? Mets ta réponse en commentaire. La réponse arrive."}];
+const TK=[{"id": "zeigarnik", "n": 5, "title": "L'effet Zeigarnik", "hook": "Le défi", "say": "Je te parie un truc. Tu vas regarder cette vidéo… jusqu'au bout. Et non, ce n'est pas un hasard. C'est un bug de ton cerveau."}, {"id": "leurre", "n": 38, "title": "L'effet de leurre", "hook": "L'accusation", "say": "Le cinéma t'arnaque avec le pop-corn. Et le pire ? Tu repars content."}, {"id": "ancrage", "n": 46, "title": "L'effet d'ancrage", "hook": "Le mythe", "say": "Ce prix barré, là ? Souvent, personne ne l'a jamais payé. Et pourtant… il marche sur toi, à chaque fois."}, {"id": "pepsi", "n": 3, "title": "Le Pepsi Paradox", "hook": "Le choc scientifique", "say": "Ton cerveau te ment sur le goût du Coca. Et des scientifiques l'ont prouvé… avec un scanner."}, {"id": "fidelite", "n": 20, "title": "L'effet de progression dotée", "hook": "Le quiz", "say": "Petite question. Quelle carte de fidélité tu vas finir le plus vite ? La A… ou la B ? Mets ta réponse en commentaire. Je te donne la réponse à la fin."}];
 (function(){
   const base=(location.protocol==='file:'||/github\.io$/.test(location.hostname))?'tiktok/':'https://dibrou818.github.io/cb-exam-kit/tiktok/';
   const L=document.getElementById('tk-list');
