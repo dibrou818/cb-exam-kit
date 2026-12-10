@@ -192,6 +192,20 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--fg);padding:8px 
 .vm-b{font:500 .85rem var(--f);background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;padding:8px 14px;cursor:pointer}
 .vm-b:hover{background:rgba(255,255,255,.26)}
 #vid-player{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block}
+.tk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:20px}
+.tkcard{display:flex;flex-direction:column;gap:8px;text-align:left;background:none;border:0;padding:0;font:inherit;color:var(--fg);cursor:pointer}
+.tkthumb{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#111}
+.tkthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.tkcard:hover .tkthumb img{transform:scale(1.04)}
+.tkthumb .vp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;font-size:1.3rem;backdrop-filter:blur(6px)}
+.tkthumb .tkhook{position:absolute;left:10px;top:10px;font-size:.72rem;font-weight:700;background:#ffe600;color:#111;padding:4px 10px;border-radius:99px}
+.tkcard b{font-size:1rem;line-height:1.25}
+.tkcard small{color:var(--muted);font-size:.8rem;line-height:1.35}
+#tk-modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:12px}
+#tk-modal[hidden]{display:none}
+.tk-box{height:calc(100dvh - 24px);max-width:100%;display:flex;flex-direction:column}
+.tk-box .vm-bar{flex-wrap:wrap}
+#tk-player{flex:1;min-height:0;aspect-ratio:9/16;max-width:100%;background:#000;border-radius:14px;display:block;margin:0 auto}
 @media (max-width:560px){
   .steps li{grid-template-columns:1fr;gap:6px}
   .guide,.chk-wrap{padding:20px 18px}
@@ -224,6 +238,7 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--fg);padding:8px 
 <nav class="tabs"><div class="wrap" style="gap:10px;align-items:center"><div class="seg" role="tablist">
   <button role="tab" aria-selected="true" data-tab="all" id="t-all">All theories</button>
   <button role="tab" aria-selected="false" data-tab="videos" id="t-videos">Videos</button>
+  <button role="tab" aria-selected="false" data-tab="tiktok" id="t-tiktok">TikTok</button>
   <button role="tab" aria-selected="false" data-tab="notes" id="t-notes">Notes</button>
   <button role="tab" aria-selected="false" data-tab="theories" id="t-theories">Theories</button>
   <button role="tab" aria-selected="false" data-tab="cases" id="t-cases">Cases</button>
@@ -265,6 +280,24 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--fg);padding:8px 
       <button type="button" class="vm-b" id="vid-fs">Full screen</button>
       <button type="button" class="vm-b" id="vid-close" aria-label="Close">&#10005;</button></span></div>
     <video id="vid-player" controls playsinline preload="auto"></video>
+  </div>
+</div>
+
+<!-- ================= TIKTOK ================= -->
+<div id="p-tiktok" hidden>
+  <span class="eyebrow">5 théories en format TikTok · en français</span>
+  <h2>TikTok</h2>
+  <p class="lead">Les 5 théories les plus « virales » du cours, expliquées en vidéo verticale d'environ 1 min 20 : un hook, des exemples de la vraie vie, des sous-titres et du motion design. Mets le son.</p>
+  <div class="tk-grid" id="tk-list"></div>
+</div>
+<div id="tk-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tk-title">
+  <div class="tk-box">
+    <div class="vm-bar"><span id="tk-title"></span><span class="vm-btns">
+      <button type="button" class="vm-b" id="tk-prev" aria-label="Vidéo précédente">&#8592;</button>
+      <button type="button" class="vm-b" id="tk-nx" aria-label="Vidéo suivante">&#8594;</button>
+      <button type="button" class="vm-b" id="tk-fs">Plein écran</button>
+      <button type="button" class="vm-b" id="tk-close" aria-label="Fermer">&#10005;</button></span></div>
+    <video id="tk-player" controls playsinline preload="auto"></video>
   </div>
 </div>
 
@@ -1029,7 +1062,7 @@ const QUIZ=[
 
 /* tabs */
 const tabs=document.querySelectorAll('nav.tabs .seg button');
-function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['all','videos','notes','theories','cases','pairs','drill','last','prof','cards','quiz'].forEach(p=>document.getElementById('p-'+p).hidden=p!==t);window.scrollTo(0,0)}
+function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['all','videos','tiktok','notes','theories','cases','pairs','drill','last','prof','cards','quiz'].forEach(p=>document.getElementById('p-'+p).hidden=p!==t);window.scrollTo(0,0)}
 tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);b.scrollIntoView({inline:'nearest',block:'nearest'})}));
 
 function fillFilter(sel){sel.innerHTML='<option value="0">All sessions</option>'+Object.entries(S).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join('')}
@@ -1155,6 +1188,22 @@ const VDUR=[19.0, 17.1, 16.1, 16.4, 12.5, 13.9, 17.4, 16.8, 20.4, 14.1, 10.9, 19
   V.addEventListener('ended',()=>{if(cur&&cur<60&&NX.checked)open(cur+1)});
   M.addEventListener('click',e=>{if(e.target===M)close()});
   document.addEventListener('keydown',e=>{if(M.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&cur)open(cur<60?cur+1:1);if(e.key==='ArrowLeft'&&cur)open(cur>1?cur-1:60)});
+})();
+const TK=[{"id": "zeigarnik", "n": 5, "title": "L'effet Zeigarnik", "hook": "Le défi", "say": "Je te parie que tu vas regarder cette vidéo jusqu'au bout. Et ce n'est pas un hasard : c'est un bug de ton cerveau."}, {"id": "leurre", "n": 38, "title": "L'effet de leurre", "hook": "L'accusation", "say": "Le cinéma t'arnaque avec le pop-corn. Et en plus, tu repars content."}, {"id": "ancrage", "n": 46, "title": "L'effet d'ancrage", "hook": "Le mythe", "say": "Ce prix barré ? Souvent, personne ne l'a jamais payé. Et pourtant, il marche sur toi à tous les coups."}, {"id": "pepsi", "n": 3, "title": "Le Pepsi Paradox", "hook": "Le choc scientifique", "say": "Ton cerveau te ment sur le goût du Coca. Et des scientifiques l'ont prouvé, avec un scanner."}, {"id": "fidelite", "n": 20, "title": "L'effet de progression dotée", "hook": "Le quiz", "say": "Question rapide : quelle carte de fidélité tu vas finir le plus vite ? La A, ou la B ? Mets ta réponse en commentaire. La réponse arrive."}];
+(function(){
+  const base=(location.protocol==='file:'||/github\.io$/.test(location.hostname))?'tiktok/':'https://dibrou818.github.io/cb-exam-kit/tiktok/';
+  const L=document.getElementById('tk-list');
+  L.innerHTML=TK.map((v,i)=>'<button type="button" class="tkcard" data-k="'+i+'"><span class="tkthumb"><img src="'+base+v.id+'.jpg" alt="" loading="lazy"><span class="tkhook">Hook : '+v.hook+'</span><span class="vp">&#9654;</span></span><b>'+v.title+'</b><small>Théorie '+v.n+' · « '+v.say.split(/(?<=[.?!])\s/)[0]+' »</small></button>').join('');
+  const M=document.getElementById('tk-modal'),P=document.getElementById('tk-player'),TT=document.getElementById('tk-title');let cur=0;
+  function open(i){cur=(i+TK.length)%TK.length;const v=TK[cur];P.src=base+v.id+'.mp4';P.poster=base+v.id+'.jpg';TT.textContent=(cur+1)+'/5 · '+v.title;M.hidden=false;document.body.style.overflow='hidden';P.play().catch(()=>{})}
+  function close(){P.pause();M.hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen()}
+  L.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)open(+b.dataset.k)});
+  document.getElementById('tk-close').onclick=close;
+  document.getElementById('tk-prev').onclick=()=>open(cur-1);
+  document.getElementById('tk-nx').onclick=()=>open(cur+1);
+  document.getElementById('tk-fs').onclick=()=>{const f=P.requestFullscreen||P.webkitRequestFullscreen||P.webkitEnterFullscreen;if(f)f.call(P)};
+  M.addEventListener('click',e=>{if(e.target===M)close()});
+  document.addEventListener('keydown',e=>{if(M.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
 })();
 chkRender('chk-notes');chkRender('chk-cases');chkRender('chk-last',true);
 document.querySelectorAll('[data-diag]').forEach(d=>d.replaceWith(diagFig(d.dataset.diag)));
